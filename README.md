@@ -6,6 +6,11 @@
 <p align="center"><strong>Your Browser, Your Orbit</strong></p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/status-alpha-orange" alt="Alpha" />
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT" />
+</p>
+
+<p align="center">
   <a href="#features">Features</a> •
   <a href="#screenshots">Screenshots</a> •
   <a href="#technologies">Technologies</a> •
@@ -13,6 +18,8 @@
 </p>
 
 ---
+
+> **Note:** This is **not** the final version. Many features may differ significantly, or may be completely changed or removed before the stable release.
 
 **Orbit** is a clean, fast, and privacy-focused web browser built with **Rust** on top of the Chromium engine.
 
@@ -56,7 +63,6 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 |:-------------:|:----------------:|
 | ![Orbit Control](screenshots/control.png) | ![Protection](screenshots/protection.png) |
 
-> *Add your screenshots to a `screenshots/` folder in the repository for them to appear correctly.*
 
 ## Installation
 
@@ -75,6 +81,6 @@ Third-party notices are available in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTIC
 ---
 
 <p align="center">
-  Made with focus on performance, privacy, and simplicity.
-  Vibecoded, but don't worry - not 100%
+  Made with focus on performance, privacy, and simplicity.<br>
+  <em>This browser is primarily created by AI, but I personally oversee the project to ensure it remains fully safe and stable.</em>
 </p>
