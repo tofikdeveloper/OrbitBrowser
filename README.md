@@ -1,2 +1,80 @@
-# OrbitBrowser
-Offical repository of Orbit Browser.
+<p align="center">
+  <img src="https://i.imgur.com/HPWhA6P.png" width="160" alt="Orbit Logo" />
+</p>
+
+<h1 align="center">Orbit</h1>
+<p align="center"><strong>Your Browser, Your Orbit</strong></p>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
+  <a href="#technologies">Technologies</a> •
+  <a href="#license">License</a>
+</p>
+
+---
+
+**Orbit** is a clean, fast, and privacy-focused web browser built with **Rust** on top of the Chromium engine.
+
+Unlike most browsers, Orbit is designed to stay out of your way. There are no ads, no unnecessary bloat, and no data sent to advertisers. Everything stays on your device. Rust’s focus on performance and memory safety means Orbit uses significantly less RAM while remaining smooth and responsive.
+
+## Features
+
+- **Built-in Adblock**  
+  Block ads and trackers out of the box. No extensions required. Uses EasyList and EasyPrivacy filters.
+
+- **Clean & Minimal Design**  
+  No clutter, no dark patterns, no unnecessary features. Just a beautiful, fast, and distraction-free browser.
+
+- **Orbit Control**  
+  Limit RAM and CPU usage. Perfect for weaker machines or when you want to leave resources free for other applications.
+
+- **Chrome Extension Support**  
+  Your existing Chrome extensions work in Orbit. No need to start from scratch.
+
+- **Tab Freezing**  
+  Freeze tabs you don’t need right now. They stop using RAM and CPU completely, and you can unfreeze them instantly whenever you want.
+
+- **Orbit Known**  
+  Open the sidebar and ask one of three AI agents to summarize the current page or extract the key points — all locally and privately.
+
+- **Privacy First**  
+  No telemetry. No data sent to advertisers. Your browsing stays yours.
+
+## Technologies
+
+- **Rust** — Core browser logic, performance, and memory safety
+- **Chromium** — Web engine and rendering
+
+## Screenshots
+
+| New Tab | Privacy & Data | Appearance |
+|:-------:|:--------------:|:----------:|
+| ![New Tab](screenshots/new-tab.png) | ![Privacy](screenshots/privacy.png) | ![Appearance](screenshots/appearance.png) |
+
+| Orbit Control | Orbit Protection |
+|:-------------:|:----------------:|
+| ![Orbit Control](screenshots/control.png) | ![Protection](screenshots/protection.png) |
+
+> *Add your screenshots to a `screenshots/` folder in the repository for them to appear correctly.*
+
+## Installation
+
+*(Installation instructions will be added once the first release is published.)*
+
+## Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+Third-party notices are available in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+---
+
+<p align="center">
+  Made with focus on performance, privacy, and simplicity.
+  Vibecoded, but don't worry - not 100%
+</p>
