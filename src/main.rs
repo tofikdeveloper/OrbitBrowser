@@ -17,6 +17,7 @@ mod features21;
 mod features22;
 mod features23;
 mod features24;
+mod features25;
 mod gestures13;
 mod groups15;
 mod imports;
@@ -193,6 +194,7 @@ struct Engine {
     x22: features22::Extra22,
     x23: features23::Extra23,
     x24: features24::Extra24,
+    x25: features25::Extra25,
 }
 const SAFE_JS: &str = "window.top===window&&location.origin==='https://orbit.shell'&&(location.pathname==='/index.html'||location.pathname.startsWith('/panels/'))";
 fn popup_route(route: &str) -> bool {
@@ -203,6 +205,7 @@ fn popup_route(route: &str) -> bool {
             | "bookmark-menu"
             | "nav-history"
             | "permission23"
+            | "prompt25"
             | "tab-search"
             | "devkit"
             | "address-menu"
@@ -346,6 +349,7 @@ impl Engine {
             x22: features22::Extra22::default(),
             x23: features23::Extra23::default(),
             x24: features24::Extra24::default(),
+            x25: features25::Extra25::default(),
         };
         if let Ok(bytes) = std::fs::read(engine.store.dir.join("wallpaper.jpg")) {
             if bytes.len() <= 4_000_000 {
@@ -498,6 +502,7 @@ impl Engine {
         result["x22"] = self.state22();
         result["x23"] = self.state23();
         result["x24"] = self.state24();
+        result["x25"] = self.state25();
         result["tools"]["split"] = json!(self.split_shown20());
         if matches!(scope, "themes" | "all") && !self.incognito {
             result["themes"] =
@@ -570,6 +575,7 @@ impl Engine {
         self.panel_state18(route, &mut state);
         self.panel_state19(route, &mut state);
         self.panel_state20(route, &mut state);
+        self.panel_state25(route, &mut state);
         if route != "bookmarks" {
             state["bookmarks"] = json!([]);
         }
@@ -802,7 +808,7 @@ impl Engine {
             let (x, y, width, height) = if panel.route == "capture-select" {
                 let r = self.extra.capture.rect;
                 (r[0], r[1], r[2], r[3])
-            } else if let Some(bounds) = self.layout23(&panel.route, logical.width, logical.height).or_else(|| self.layout22(&panel.route, logical.width, logical.height)).or_else(|| self.layout20(&panel.route, logical.width, logical.height)).or_else(|| self.layout19(&panel.route, logical.width, logical.height)).or_else(|| self.layout18(&panel.route, logical.width, logical.height)) {
+            } else if let Some(bounds) = self.layout25(&panel.route, logical.width, logical.height).or_else(|| self.layout23(&panel.route, logical.width, logical.height)).or_else(|| self.layout22(&panel.route, logical.width, logical.height)).or_else(|| self.layout20(&panel.route, logical.width, logical.height)).or_else(|| self.layout19(&panel.route, logical.width, logical.height)).or_else(|| self.layout18(&panel.route, logical.width, logical.height)) {
                 bounds
             } else {
                 (x, y, width, height)
@@ -868,6 +874,7 @@ impl Engine {
             self.install21(view, id);
             features22::install_page_menu(view, self.proxy.clone(), self.store.preferences.ui_language.clone());
             features23::install(view, id, self.proxy.clone());
+            features25::install(view, id, self.proxy.clone(), self.incognito);
         })
     }
     fn build_view_inner(&mut self, id: u64) -> wry::Result<WebView> {
@@ -1433,7 +1440,7 @@ impl Engine {
         self.tick18();
     }
     fn action(&mut self, action: &str, value: Value) {
-        if self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
+        if self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
             return;
         }
         if self.action17(action, &value) {
@@ -2223,7 +2230,7 @@ impl Engine {
                         .and_then(|v| v.url().ok())
                         .is_some_and(|url| trusted_origin(&url, sender == 0));
                 if !trusted {
-                    if sender != 0 && !self.page_message22(sender, &body) && !self.page_message20(sender, &body) {
+                    if sender != 0 && !self.page_message25(sender, &origin, &body) && !self.page_message22(sender, &body) && !self.page_message20(sender, &body) {
                         self.page_message19(sender, &body);
                     }
                     return;
@@ -2286,7 +2293,11 @@ impl Engine {
             Event::Shortcut(action) => self.action(&action, Value::Null),
             Event::ShortcutValue(action, value) => self.action(&action, value),
             Event::Feature18(kind, value) => self.event18(&kind, value),
-            Event::Feature20(kind, value) => self.event20(&kind, value),
+            Event::Feature20(kind, value) => {
+                if !self.event25(&kind, &value) {
+                    self.event20(&kind, value)
+                }
+            }
             Event::Feature19(kind, value) => {
                 self.event19(&kind, value);
                 if kind != "media-meta" {
@@ -2502,6 +2513,7 @@ impl Engine {
         self.tick22();
         self.tick23();
         self.tick24();
+        self.tick25();
         if !self.store.preferences.sleeping_tabs {
             return;
         }

@@ -533,6 +533,9 @@ impl Engine {
                         }
                     }
                     self.extra.capture.selection = r;
+                    if self.copy_captures25() {
+                        self.copy_capture25(&png, true);
+                    }
                     assets::put_image("capture-current".into(), png);
                     self.extra.capture_version += 1;
                     self.extra.capture_size = (w, h);

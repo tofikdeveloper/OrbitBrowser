@@ -2,7 +2,7 @@
   #error Pass /DAppExe with the path to the release Orbit.exe
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.23.2"
+  #define AppVersion "0.24.0"
 #endif
 #ifdef OrbitTestBuild
   #ifndef OrbitTestId
@@ -91,7 +91,15 @@ Name: "{userdesktop}\{#AppName}"; Filename: "{app}\Orbit.exe"; WorkingDir: "{app
 
 [Run]
 Filename: "{app}\Orbit.exe"; Description: "{cm:LaunchOrbit}"; Flags: nowait postinstall skipifsilent unchecked
+; an update started from Orbit itself opens the new version when it is done
+Filename: "{app}\Orbit.exe"; WorkingDir: "{app}"; Flags: nowait; Check: ShouldRelaunch
 
 #include "messages.iss"
 #include "design.iss"
 #include "requirements.iss"
+
+[Code]
+function ShouldRelaunch: Boolean;
+begin
+  Result := Pos('/ORBITRELAUNCH', UpperCase(GetCmdTail)) > 0;
+end;

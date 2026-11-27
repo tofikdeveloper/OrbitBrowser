@@ -13,6 +13,9 @@ pub fn put_image(key: String, bytes: Vec<u8>) {
         map.insert(key, bytes);
     }
 }
+pub fn image(key: &str) -> Option<Vec<u8>> {
+    images().lock().ok()?.get(key).cloned()
+}
 pub fn copy_image(from: &str, to: String) {
     if let Ok(mut map) = images().lock() {
         if let Some(bytes) = map.get(from).cloned() {
@@ -57,6 +60,9 @@ pub fn response(_id: &str, request: Request<Vec<u8>>) -> Response<Cow<'static, [
             .unwrap();
     }
     let (body, mime, status): (&'static [u8], &str, u16) = match (host, path) {
+        ("shell" | "assets", "features25.css") => (include_bytes!("../ui/features25.css"), "text/css", 200),
+        ("shell", "features25-shell.js") => (include_bytes!("../ui/features25-shell.js"), "text/javascript", 200),
+        ("assets", "features25-internal.js") => (include_bytes!("../ui/features25-internal.js"), "text/javascript", 200),
         ("shell" | "assets", "features23.css") => (include_bytes!("../ui/features23.css"), "text/css", 200),
         ("shell" | "assets", "contrast24.js") => (include_bytes!("../ui/contrast24.js"), "text/javascript", 200),
         ("shell", "features23-shell.js") => (include_bytes!("../ui/features23-shell.js"), "text/javascript", 200),

@@ -32,7 +32,7 @@ const tabPage = url => wait(() => pages().find(p => p.url() === url), 'page ' + 
     shell = await wait(() => pages().find(p => p.url().startsWith('https://orbit.shell/index.html')), 'shell');
     await wait(async () => (await state()).ready, 'ready');
     await act('preferences', { uiLanguage: 'pl', searchSuggest: false });
-    assert.match((await state()).versions.orbit, /^0\.23\.\d+$/);
+    assert.match((await state()).versions.orbit, /^0\.(2[3-9])\.\d+$/);
 
     // element full screen (like a YouTube video) fills the whole screen
     await act('navigate', base + '/a'); await loaded(base + '/a');

@@ -47,7 +47,7 @@ impl Engine {
             }
             panel.foreign_ready = false;
             panel.extension_id = None;
-            Self::eval_safe(&panel.view, "window.OrbitCaptureRelease?.();");
+            Self::eval_safe(&panel.view, "window.OrbitCaptureRelease?.(true);");
             let _ = panel.view.set_memory_usage_level(MemoryUsageLevel::Low);
             let _ = panel.view.set_visible(false);
             self.idle_panel = Some(panel);
@@ -124,6 +124,7 @@ impl Engine {
                     | "group-list"
                     | "peek"
                     | "screen-time"
+                    | "prompt25"
             )
         {
             self.notice("Ta strona jest dostępna w zwykłym oknie Orbit.");
@@ -165,8 +166,14 @@ impl Engine {
         );
         if let Some(panel) = &self.app_panel {
             let _ = panel.view.set_memory_usage_level(MemoryUsageLevel::Normal);
-            Self::eval_safe(&panel.view, "window.OrbitCaptureRelease?.();");
+            Self::eval_safe(&panel.view, "window.OrbitCaptureRelease?.(true);");
         }
+        // Going from one visible page of Orbit to another (menu → settings,
+        // settings → downloads…): the panel stays on screen and only its content
+        // changes, so the website underneath never shows through for a frame.
+        let seamless = self.app_panel.as_ref().is_some_and(|p| {
+            p.ready && p.foreign.is_none() && crate::features25::seamless_route(&p.route)
+        }) && crate::features25::seamless_route(route);
         if self.app_panel.is_none() {
             self.app_panel = self.idle_panel.take();
         }
@@ -178,8 +185,10 @@ impl Engine {
         if let Some(panel) = &mut self.app_panel {
             panel.route = route.into();
             panel.drawer = drawer;
-            panel.ready = false;
-            let _ = panel.view.set_visible(false);
+            panel.ready = seamless;
+            if !seamless {
+                let _ = panel.view.set_visible(false);
+            }
             if let Some(view) = panel.foreign.take() {
                 let _ = view.set_visible(false);
                 self.extension_surface = Some(view);

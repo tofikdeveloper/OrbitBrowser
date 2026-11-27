@@ -79,7 +79,7 @@ impl Engine {
     pub fn install21(&self, view: &WebView, _id: u64) {
         unsafe {
             if let Ok(settings) = view.webview().Settings().and_then(|s| s.cast::<ICoreWebView2Settings4>()) {
-                let _ = settings.SetIsPasswordAutosaveEnabled(self.store.preferences.save_passwords && !self.incognito);
+                let _ = settings.SetIsPasswordAutosaveEnabled(false); // Orbit 0.24 saves passwords itself
             }
         }
     }
@@ -210,6 +210,7 @@ impl Engine {
         }
         if on("passwords") {
             kinds |= COREWEBVIEW2_BROWSING_DATA_KINDS_PASSWORD_AUTOSAVE.0;
+            removed += self.clear_passwords25(start);
         }
         let result = json!({"at":now_ms,"entries":removed,"engine":kinds != 0,"ok":true});
         if kinds == 0 {
@@ -277,12 +278,12 @@ impl Engine {
                 }
             }
             "passwords-apply" => {
-                let enabled = self.store.preferences.save_passwords && !self.incognito;
+                let _enabled = self.store.preferences.save_passwords && !self.incognito;
                 for tab in &self.tabs {
                     if let Some(view) = &tab.view {
                         unsafe {
                             if let Ok(s) = view.webview().Settings().and_then(|s| s.cast::<ICoreWebView2Settings4>()) {
-                                let _ = s.SetIsPasswordAutosaveEnabled(enabled);
+                                let _ = s.SetIsPasswordAutosaveEnabled(false);
                             }
                         }
                     }

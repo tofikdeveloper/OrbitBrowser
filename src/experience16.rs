@@ -100,9 +100,11 @@ fn check_release() -> Value {
                 s.starts_with("https://github.com/tofikdeveloper/OrbitBrowser/releases/tag/")
             })
             .ok_or("invalid")?;
-        Ok(
-            json!({"status":if remote>version(env!("CARGO_PKG_VERSION")).unwrap(){"available"}else{"current"},"version":tag,"url":url,"checkedAt":now()}),
-        )
+        let mut out = json!({"status":if remote>version(env!("CARGO_PKG_VERSION")).unwrap(){"available"}else{"current"},"version":tag,"url":url,"checkedAt":now()});
+        if let Some((url, size, digest)) = crate::features25::setup_asset(&v) {
+            out["asset"] = json!({"url":url,"size":size,"digest":digest});
+        }
+        Ok(out)
     })();
     result.unwrap_or_else(|reason| json!({"status":reason,"checkedAt":now()}))
 }

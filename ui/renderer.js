@@ -82,7 +82,7 @@ function update(state) {
   $('#bookmark').disabled = !/^https?:/.test(tab.url);
   $('#reload-icon').setAttribute('href', tab.loading ? '#i-close' : '#i-reload');
   $('#reload').title = tab.loading ? 'Zatrzymaj ładowanie' : 'Odśwież (Ctrl+R)';
-  $('#start-page').hidden = tab.url !== 'orbit://newtab' || Boolean(state.appPanel && state.appPanel.ready && !state.appPanel.drawer && !['capture-select','capture-toast','split-picker','group-edit','translate','profile-menu','bookmark-edit','protection','menu','extension-menu','extension-popup','appearance','extension-heading','tab-preview','tab-context','group-list','omnibox','qr','site-info','tab-search','devkit','address-menu','peek','autofill-pick','bookmark-folder','bookmark-menu','nav-history','permission23'].includes(state.appPanel.route)) || !state.ready;
+  $('#start-page').hidden = tab.url !== 'orbit://newtab' || Boolean(state.appPanel && state.appPanel.ready && !state.appPanel.drawer && !['capture-select','capture-toast','split-picker','group-edit','translate','profile-menu','bookmark-edit','protection','menu','extension-menu','extension-popup','appearance','extension-heading','tab-preview','tab-context','group-list','omnibox','qr','site-info','tab-search','devkit','address-menu','peek','autofill-pick','bookmark-folder','bookmark-menu','nav-history','permission23','prompt25'].includes(state.appPanel.route)) || !state.ready;
   $('#error-page').hidden = !tab.error;
   $('#error-message').textContent = tab.error || '';
   document.body.classList.toggle('loading', tab.loading);
