@@ -1,0 +1,10 @@
+/* 0.17 — address completion hint, quieter new tab */
+#address-hint{flex:0 1 auto;max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:var(--muted);opacity:.85;pointer-events:none}
+#address-form input#address{min-width:0}
+.search-caption,#bookmarks-hint,.bookmarks-bar .version,.address-shortcut{display:none!important}
+#start-page .start-top .eyebrow,#start-page footer{display:none!important}
+#error-page .eyebrow{display:none}
+#error-page h1{font-size:22px;letter-spacing:-.2px}
+.page-topline:empty{display:none}
+#address:focus,#address:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+.bookmarks-bar:has(#bookmarks:empty) .bookmarks-label{visibility:hidden}

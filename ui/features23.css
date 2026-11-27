@@ -1,0 +1,25 @@
+/* ---------- Orbit 0.23 ---------- */
+.b23-export{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:7px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,transform .15s}
+.b23-export:hover{border-color:var(--accent);transform:translateY(-1px)}
+.b23-export svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+.n23-menu .bm22-row{animation:n23-in .22s cubic-bezier(.16,.84,.24,1) both}
+.n23-menu .bm22-row:nth-child(2){animation-delay:20ms}.n23-menu .bm22-row:nth-child(3){animation-delay:40ms}.n23-menu .bm22-row:nth-child(4){animation-delay:60ms}
+@keyframes n23-in{from{opacity:0;transform:translateY(-4px)}}
+#s23-startup{min-width:220px}
+/* permission prompt */
+.p23{display:flex;flex-direction:column;gap:12px;padding:16px 16px 12px;animation:n23-in .25s cubic-bezier(.16,.84,.24,1) both}
+.p23-head{display:flex;gap:6px;align-items:baseline;font-size:13px;color:var(--muted);min-width:0}
+.p23-head strong{color:var(--text);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p23-what{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text)}
+.p23-what svg{width:20px;height:20px;padding:8px;box-sizing:content-box;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.p23-buttons{display:flex;gap:8px;justify-content:flex-end}
+.p23-buttons button{min-width:92px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:transform .15s,filter .2s}
+.p23-buttons button:hover{transform:translateY(-1px)}
+.p23-buttons .p23-allow{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+.p23-later{align-self:flex-start;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:0}
+.p23-later:hover{color:var(--accent)}
+
+/* 0.23.2: side panel width grip */
+.sd24-grip{position:absolute;top:0;right:0;bottom:0;width:6px;cursor:ew-resize;z-index:5;touch-action:none}
+.sd24-grip::after{content:"";position:absolute;top:0;bottom:0;right:2px;width:2px;border-radius:2px;background:transparent;transition:background .15s}
+.sd24-grip:hover::after,.sd24-grip.drag::after{background:var(--accent)}

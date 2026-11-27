@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspektor Orbit</title>
+<link rel="stylesheet" href="https://orbit.shell/inspector23.css">
+<script src="https://orbit.assets/locales16.js" defer></script>
+<script src="https://orbit.assets/i18n16.js" defer></script>
+<script src="https://orbit.shell/inspector23.js" defer></script><script src="https://orbit.shell/contrast24.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-pick" viewBox="0 0 24 24"><path d="M4 4h10M4 4v10M4 20h3M20 4v3M11 11l9 4-4 1.5L14.5 20z"/></symbol>
+  <symbol id="g-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
+  <symbol id="g-clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5 17.5 6.5"/></symbol>
+  <symbol id="g-edge" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="g-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="g-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></symbol>
+</svg>
+<header class="bar">
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-pane="elements" aria-selected="true">Elementy</button>
+    <button role="tab" data-pane="console">Konsola<b class="badge err" id="badge-err" hidden></b><b class="badge warn" id="badge-warn" hidden></b></button>
+    <button role="tab" data-pane="network">Sieć</button>
+    <button role="tab" data-pane="application">Aplikacja</button>
+    <button role="tab" data-pane="performance">Wydajność</button>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="pick" title="Wybierz element na stronie (Ctrl+Shift+C)" aria-label="Wybierz element na stronie"><svg><use href="#g-pick"/></svg></button>
+    <button class="icon" id="edge" title="Otwórz narzędzia Edge DevTools" aria-label="Otwórz narzędzia Edge DevTools"><svg><use href="#g-edge"/></svg></button>
+  </div>
+</header>
+<div id="empty" class="empty" hidden><strong>Inspektor Orbit</strong><span>Otwórz stronę internetową, aby ją zbadać.</span></div>
+
+<section class="pane" id="pane-elements">
+  <div class="split">
+    <div class="tree-wrap">
+      <div class="crumbs" id="crumbs" translate="no"></div>
+      <div class="tree" id="tree" translate="no" tabindex="0" role="tree" aria-label="Drzewo DOM"></div>
+    </div>
+    <aside class="side" id="side">
+      <div class="side-tabs">
+        <button data-side="styles" aria-pressed="true">Style</button>
+        <button data-side="computed">Obliczone</button>
+        <button data-side="box">Układ</button>
+      </div>
+      <div class="side-actions" id="node-actions" hidden>
+        <button id="edit-html"><svg><use href="#g-edit"/></svg>Edytuj jako HTML</button>
+        <button id="copy-selector"><svg><use href="#g-copy"/></svg>Kopiuj selektor</button>
+        <button id="remove-node" class="danger"><svg><use href="#g-trash"/></svg>Usuń</button>
+      </div>
+      <div class="side-body" id="side-body"><p class="muted">Wybierz element w drzewie albo na stronie.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="pane" id="pane-console" hidden>
+  <div class="toolbar">
+    <button class="icon" id="console-clear" title="Wyczyść konsolę" aria-label="Wyczyść konsolę"><svg><use href="#g-clear"/></svg></button>
+    <input id="console-filter" type="search" placeholder="Filtruj" aria-label="Filtruj konsolę">
+    <div class="chips" id="console-levels">
+      <button data-level="all" aria-pressed="true">Wszystko</button>
+      <button data-level="error">Błędy</button>
+      <button data-level="warning">Ostrzeżenia</button>
+      <button data-level="info">Informacje</button>
+      <button data-level="log">Logi</button>
+    </div>
+    <label class="check"><input type="checkbox" id="console-preserve">Zachowaj po przejściu</label>
+  </div>
+  <div class="console" id="console-out" translate="no" role="log" aria-live="polite"></div>
+  <div class="prompt"><span>›</span><textarea id="console-in" rows="1" spellcheck="false" translate="no" aria-label="Polecenie JavaScript" placeholder="Wpisz JavaScript i naciśnij Enter"></textarea></div>
+</section>
+
+<section class="pane" id="pane-network" hidden>
+  <div class="toolbar">
+    <button class="icon" id="net-clear" title="Wyczyść listę" aria-label="Wyczyść listę"><svg><use href="#g-clear"/></svg></button>
+    <button class="icon" id="net-reload" title="Odśwież stronę i nagraj ruch" aria-label="Odśwież stronę"><svg><use href="#g-reload"/></svg></button>
+    <input id="net-filter" type="search" placeholder="Filtruj adresy" aria-label="Filtruj adresy">
+    <div class="chips" id="net-types">
+      <button data-type="all" aria-pressed="true">Wszystko</button>
+      <button data-type="xhr">Fetch/XHR</button>
+      <button data-type="doc">Dokumenty</button>
+      <button data-type="js">JS</button>
+      <button data-type="css">CSS</button>
+      <button data-type="img">Obrazy</button>
+      <button data-type="media">Media</button>
+      <button data-type="font">Czcionki</button>
+      <button data-type="other">Inne</button>
+    </div>
+    <label class="check"><input type="checkbox" id="net-preserve">Zachowaj po przejściu</label>
+    <label class="check"><input type="checkbox" id="net-cache">Wyłącz pamięć podręczną</label>
+  </div>
+  <div class="net">
+    <div class="net-table" role="table" aria-label="Żądania sieciowe">
+      <div class="net-head" role="row"><span>Nazwa</span><span>Status</span><span>Typ</span><span>Rozmiar</span><span>Czas</span></div>
+      <div id="net-rows" translate="no"></div>
+    </div>
+    <aside class="net-detail" id="net-detail" hidden>
+      <div class="side-tabs"><button data-net="headers" aria-pressed="true">Nagłówki</button><button data-net="response">Odpowiedź</button><button class="icon close" id="net-detail-close" aria-label="Zamknij szczegóły"><svg><use href="#g-close"/></svg></button></div>
+      <div class="side-body" id="net-detail-body" translate="no"></div>
+    </aside>
+  </div>
+  <footer class="status" id="net-status"></footer>
+</section>
+
+<section class="pane" id="pane-application" hidden>
+  <div class="app">
+    <nav class="app-nav" id="app-nav">
+      <button data-store="local" aria-pressed="true">Local Storage</button>
+      <button data-store="session">Session Storage</button>
+      <button data-store="cookies">Pliki cookie</button>
+      <button data-store="clear">Wyczyść dane witryny</button>
+    </nav>
+    <div class="app-body">
+      <div class="toolbar"><strong id="app-title" translate="no"></strong><button class="icon" id="app-refresh" title="Odśwież" aria-label="Odśwież"><svg><use href="#g-reload"/></svg></button><input id="app-filter" type="search" placeholder="Filtruj" aria-label="Filtruj"></div>
+      <div class="kv" id="app-table" translate="no"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-performance" hidden>
+  <div class="perf">
+    <div class="cards" id="perf-cards"></div>
+    <div class="chart"><div class="chart-head"><strong>Pamięć JavaScript</strong><span id="perf-heap" translate="no"></span></div><canvas id="perf-chart" height="90"></canvas></div>
+    <h3>Emulacja</h3>
+    <div class="emu">
+      <label>Urządzenie<select id="emu-device"><option value="">Bez emulacji</option><option value="390x844x3x1">Telefon (390 × 844)</option><option value="412x915x2.6x1">Telefon Android (412 × 915)</option><option value="820x1180x2x1">Tablet (820 × 1180)</option><option value="1280x800x1x0">Laptop (1280 × 800)</option></select></label>
+      <label>Schemat kolorów<select id="emu-scheme"><option value="">Jak w systemie</option><option value="light">Jasny</option><option value="dark">Ciemny</option></select></label>
+      <label>Ruch<select id="emu-motion"><option value="">Jak w systemie</option><option value="reduce">Ograniczony</option></select></label>
+      <label>Druk<select id="emu-media"><option value="">Ekran</option><option value="print">Wydruk</option></select></label>
+    </div>
+  </div>
+</section>
+</body>
+</html>

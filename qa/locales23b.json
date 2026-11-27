@@ -1,0 +1,23 @@
+{
+ "Nowe okno": ["New window", "Nueva ventana", "Новое окно", "Neues Fenster"],
+ "Otwórz plik…": ["Open file…", "Abrir archivo…", "Открыть файл…", "Datei öffnen…"],
+ "Przenieś do nowego okna": ["Move to new window", "Mover a una ventana nueva", "Переместить в новое окно", "In neues Fenster verschieben"],
+ "Uprawnienia strony": ["Site permissions", "Permisos del sitio", "Разрешения сайта", "Website-Berechtigungen"],
+ "chce:": ["wants to:", "quiere:", "запрашивает:", "möchte:"],
+ "Używać kamery": ["Use your camera", "Usar tu cámara", "Использовать камеру", "Deine Kamera verwenden"],
+ "Używać mikrofonu": ["Use your microphone", "Usar tu micrófono", "Использовать микрофон", "Dein Mikrofon verwenden"],
+ "Znać Twoją lokalizację": ["Know your location", "Conocer tu ubicación", "Знать ваше местоположение", "Deinen Standort kennen"],
+ "Wyświetlać powiadomienia": ["Show notifications", "Mostrar notificaciones", "Показывать уведомления", "Benachrichtigungen anzeigen"],
+ "Odczytywać schowek": ["See text and images copied to the clipboard", "Ver el texto y las imágenes del portapapeles", "Читать буфер обмена", "Die Zwischenablage lesen"],
+ "Pobierać wiele plików": ["Download multiple files", "Descargar varios archivos", "Скачивать несколько файлов", "Mehrere Dateien herunterladen"],
+ "Edytować pliki na komputerze": ["Edit files on your computer", "Editar archivos de tu equipo", "Изменять файлы на компьютере", "Dateien auf deinem Computer bearbeiten"],
+ "Używać czcionek z komputera": ["Use fonts installed on your computer", "Usar las fuentes de tu equipo", "Использовать шрифты компьютера", "Schriftarten deines Computers verwenden"],
+ "Sterować urządzeniami MIDI": ["Control MIDI devices", "Controlar dispositivos MIDI", "Управлять MIDI-устройствами", "MIDI-Geräte steuern"],
+ "Zarządzać oknami na ekranach": ["Manage windows on your displays", "Gestionar ventanas en tus pantallas", "Управлять окнами на экранах", "Fenster auf deinen Bildschirmen verwalten"],
+ "Używać czujników ruchu": ["Use motion sensors", "Usar sensores de movimiento", "Использовать датчики движения", "Bewegungssensoren verwenden"],
+ "Blokuj": ["Block", "Bloquear", "Блокировать", "Blockieren"],
+ "Zezwól": ["Allow", "Permitir", "Разрешить", "Zulassen"],
+ "Zapytaj później": ["Ask later", "Preguntar más tarde", "Спросить позже", "Später fragen"],
+ "Nie udało się otworzyć nowego okna.": ["Couldn't open a new window.", "No se pudo abrir una ventana nueva.", "Не удалось открыть новое окно.", "Neues Fenster konnte nicht geöffnet werden."],
+ "Na tej stronie nie ma filmu do obrazu w obrazie.": ["There's no video on this page for picture in picture.", "No hay ningún vídeo en esta página para imagen en imagen.", "На этой странице нет видео для режима «картинка в картинке».", "Auf dieser Seite gibt es kein Video für Bild im Bild."]
+}

@@ -1,0 +1,14 @@
+﻿[
+    {
+        "signer":  "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "sha256":  "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+        "file":  "vcruntime140.dll",
+        "version":  "14.51.36247.0"
+    },
+    {
+        "signer":  "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "sha256":  "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+        "file":  "vcruntime140_1.dll",
+        "version":  "14.51.36247.0"
+    }
+]

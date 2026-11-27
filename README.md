@@ -67,7 +67,26 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 
 ## Installation
 
-Download from releases, the newest update.
+Download from releases, the newest update. The installer (`Orbit-Browser-<version>-Setup.exe`) lets you pick the language, installs Orbit for the current user without administrator rights and updates an existing installation in place. Uninstalling keeps your profile (bookmarks, history, settings).
+
+## Building from source
+
+Orbit is a Rust application that uses the system Microsoft Edge WebView2 runtime (Windows 10/11 x64). The interface lives in [`ui/`](ui) and is embedded in the executable.
+
+```powershell
+cargo build --release          # target/release/Orbit.exe
+cargo test --release           # unit tests
+npm ci                         # end-to-end tests (Playwright over WebView2)
+node qa/features24.cjs         # one suite; all suites: bash qa/runall.sh
+```
+
+Installer (Inno Setup 7, Visual Studio C++ tools for the runtime DLLs):
+
+```powershell
+./installer/build.ps1 -AppExe ./target/release/Orbit.exe
+```
+
+The build script downloads the official WebView2 bootstrapper and copies the Microsoft C++ runtime DLLs, checking their Microsoft signatures; these binaries are not stored in the repository. Detailed documentation and the changelog (in Polish) are in [`docs/README.pl.md`](docs/README.pl.md).
 
 ## Contributing
 

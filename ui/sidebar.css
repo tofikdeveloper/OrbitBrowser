@@ -1,0 +1,42 @@
+:root { --rail-width: 64px; --social-width: 0px; }
+#chrome { margin-left: var(--rail-width); width: calc(100% - var(--rail-width)); }
+#chrome .brand-small { display: none; }
+#start-page, #error-page { margin-left: calc(var(--rail-width) + var(--social-width)); width: calc(100% - var(--rail-width) - var(--social-width)); }
+#orbit-rail { position: fixed; inset: 0 auto 0 0; width: 64px; z-index: 8; background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding: 9px 7px 12px; gap: 6px; user-select: none; }
+.rail-brand { width: 42px; height: 36px; display: grid; place-items: center; color: var(--accent); margin-bottom: 8px; }
+.rail-brand svg { width: 27px; height: 27px; }
+.rail-button { position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; width: 44px; height: 44px; border-radius: 12px; color: var(--muted); gap: 3px; flex-shrink: 0; transition: background .2s, color .2s, transform .2s; }
+.rail-button svg { width: 20px; height: 20px; }
+.rail-button:hover { background: var(--surface-soft); color: var(--accent); transform: translateY(-1px); }
+.rail-button.selected { background: var(--accent-soft); color: var(--accent); }
+.rail-button.selected:before { content: ''; width: 3px; height: 19px; border-radius: 0 4px 4px 0; background: var(--accent); position: absolute; left: -10px; }
+.rail-control { height: 54px; margin-bottom: 2px; }
+.rail-control > span { font-size: 6px; font-weight: 700; letter-spacing: .7px; }
+.rail-control > svg { width: 23px; height: 23px; }
+.rail-divider { width: 27px; height: 1px; background: var(--line); flex-shrink: 0; margin: 5px 0; }
+.rail-middle { display: flex; flex-direction: column; align-items: center; flex: 1; min-height: 80px; overflow-y: auto; scrollbar-width: none; gap: 8px; width: 100%; padding-top: 6px; }
+#rail-socials { display: flex; flex-direction: column; gap: 9px; }
+.rail-social { border: 1px solid transparent; }
+.social-letter { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--surface-soft); color: var(--muted); }
+.social-letter svg { width: 19px; height: 19px; stroke-width: 1.5; }
+.messenger .social-letter { color: #7188de; background: #7188de13; }
+.discord .social-letter { color: #9290dc; background: #9290dc13; }
+.whatsapp .social-letter { color: #65a98c; background: #65a98c13; }
+.telegram .social-letter { color: #6ca5c9; background: #6ca5c913; }
+.rail-social.selected { border-color: var(--accent-border); }
+.rail-resources { width: 46px; border: 1px solid var(--line); border-radius: 9px; display: grid; gap: 6px; padding: 9px 4px; margin-top: 8px; margin-bottom: 3px; color: var(--muted); }
+.rail-resources > span { display: grid; font-size: 6px; letter-spacing: .8px; gap: 2px; }
+.rail-resources b { font-size: 10px; font-weight: 500; letter-spacing: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
+#social-drawer { position: fixed; top: var(--chrome-height); left: var(--rail-width); bottom: 0; width: var(--social-width); background: var(--surface); border-right: 1px solid var(--line); z-index: 3; }
+.social-toolbar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 13px 0 17px; border-bottom: 1px solid var(--line); background: var(--surface); }
+#social-title { font-size: 12px; font-weight: 550; color: var(--strong); max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.social-toolbar-actions { display: flex; gap: 3px; }
+.social-toolbar-actions button { display: grid; place-items: center; height: 29px; width: 29px; border-radius: 7px; color: var(--muted); }
+.social-toolbar-actions button:hover { background: var(--surface-soft); color: var(--accent); }
+.social-toolbar-actions svg { width: 15px; height: 15px; }
+#social-error { text-align: center; padding: 70px 25px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+#social-error > svg { width: 32px; height: 32px; color: var(--accent); }
+#social-error button { background: var(--accent-soft); color: var(--accent); padding: 9px 13px; border-radius: 8px; font-size: 11px; margin-top: 12px; }
+#social-reload.spinning svg { animation: panel-loading 1.4s linear infinite; }
+@keyframes panel-loading { to { transform: rotate(360deg); } }
+@media (max-height: 680px) { .rail-resources { display: none; } .rail-control { height: 45px; } .rail-button { height: 40px; } #rail-socials { gap: 5px; } }

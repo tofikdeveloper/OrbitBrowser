@@ -1,0 +1,11 @@
+# build output
+/target/
+/target-*/
+/node_modules/
+# local test profiles, screenshots and logs
+/work/
+*.log
+# third-party binaries fetched and verified by installer/build.ps1
+/installer/vendor/*.exe
+/installer/vendor/crt/*.dll
+/ui/wallpapers/Orbit-*.png

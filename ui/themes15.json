@@ -1,0 +1,12 @@
+[
+ {"id":"orbit","name":"Orbit","description":"Spokojny grafit i niebieski akcent.","category":"Proste","color":"neutral","accent":"blue","mode":"dark","wallpaper":"none","preview":"#24272d","animated":false},
+ {"id":"starlight","name":"Gwiezdny pył","description":"Odległe galaktyki i migoczące punkty światła.","category":"Kosmos","color":"indigo","accent":"violet","mode":"dark","wallpaper":"galaxy","preview":"galaxy","animated":true},
+ {"id":"orion","name":"Mgławica Oriona","description":"Ciepłe światło wśród kosmicznego fioletu.","category":"Kosmos","color":"plum","accent":"violet","mode":"dark","wallpaper":"orion","preview":"orion","animated":false},
+ {"id":"lunar","name":"Księżycowa noc","description":"Srebrne akcenty i powierzchnia Księżyca.","category":"Kosmos","color":"neutral","accent":"blue","mode":"dark","wallpaper":"moon","preview":"moon","animated":false},
+ {"id":"aurora","name":"Zorza","description":"Powolne przejście zieleni w głęboki fiolet.","category":"Kolory","color":"forest","accent":"teal","mode":"dark","wallpaper":"earth","preview":"linear-gradient(110deg,#123b32,#245957,#473568)","animated":true},
+ {"id":"solstice","name":"Przesilenie","description":"Miedziany pasek i ciepła, piaskowa nowa karta.","category":"Kolory","color":"copper","accent":"amber","mode":"dark","wallpaper":"sand","preview":"linear-gradient(105deg,#332015,#925335,#c99163)","animated":false},
+ {"id":"oled","name":"OLED","description":"Czerń, proste linie i minimum rozpraszania.","category":"Proste","color":"neutral","accent":"blue","mode":"dark","wallpaper":"none","preview":"#050505","animated":false},
+ {"id":"paper","name":"Papier","description":"Jasny interfejs z delikatnym błękitnym akcentem.","category":"Proste","color":"neutral","accent":"blue","mode":"light","wallpaper":"none","preview":"#e9edf3","animated":false},
+ {"id":"ocean","name":"Błękitna planeta","description":"Chłodny błękit i spojrzenie na Ziemię z orbity.","category":"Kosmos","color":"ocean","accent":"teal","mode":"dark","wallpaper":"earth","preview":"earth","animated":false},
+ {"id":"sakura","name":"Poranek w lawendzie","description":"Jasny fiolet i miękkie kolory nowej karty.","category":"Kolory","color":"plum","accent":"rose","mode":"light","wallpaper":"lavender","preview":"linear-gradient(105deg,#e4dbe9,#c8bde3,#eee3e6)","animated":false}
+]

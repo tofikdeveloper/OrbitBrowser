@@ -1,0 +1,218 @@
+{
+ "Własna wyszukiwarka": [
+  "Custom search engine",
+  "Buscador personalizado",
+  "Своя поисковая система",
+  "Eigene Suchmaschine"
+ ],
+ "Adres własnej wyszukiwarki": [
+  "Custom search engine address",
+  "Dirección del buscador personalizado",
+  "Адрес своей поисковой системы",
+  "Adresse der eigenen Suchmaschine"
+ ],
+ "Wklej adres wyników z %s w miejscu zapytania, np. https://szukaj.example/?q=%s": [
+  "Paste a results address with %s in place of the query, e.g. https://search.example/?q=%s",
+  "Pega la dirección de resultados con %s en lugar de la consulta, p. ej. https://buscar.example/?q=%s",
+  "Вставьте адрес результатов с %s вместо запроса, например https://search.example/?q=%s",
+  "Füge eine Ergebnisadresse mit %s anstelle der Suchanfrage ein, z. B. https://suche.example/?q=%s"
+ ],
+ "Skróty wyszukiwania": [
+  "Search shortcuts",
+  "Atajos de búsqueda",
+  "Быстрый поиск",
+  "Suchkürzel"
+ ],
+ "Wpisz skrót i spację na pasku adresu:": [
+  "Type a shortcut and a space in the address bar:",
+  "Escribe un atajo y un espacio en la barra de direcciones:",
+  "Введите сокращение и пробел в адресной строке:",
+  "Gib ein Kürzel und ein Leerzeichen in die Adressleiste ein:"
+ ],
+ "Mapy": [
+  "Maps",
+  "Mapas",
+  "Карты",
+  "Karten"
+ ],
+ "Tłumacz": [
+  "Translate",
+  "Traductor",
+  "Переводчик",
+  "Übersetzer"
+ ],
+ "Zapisz": [
+  "Save",
+  "Guardar",
+  "Сохранить",
+  "Speichern"
+ ],
+ "Adres musi zaczynać się od https:// i zawierać %s.": [
+  "The address must start with https:// and contain %s.",
+  "La dirección debe empezar por https:// y contener %s.",
+  "Адрес должен начинаться с https:// и содержать %s.",
+  "Die Adresse muss mit https:// beginnen und %s enthalten."
+ ],
+ "Pamiętaj powiększenie stron": [
+  "Remember page zoom",
+  "Recordar el zoom de las páginas",
+  "Запоминать масштаб страниц",
+  "Seitenzoom merken"
+ ],
+ "Każda witryna zachowuje własne powiększenie (Ctrl + kółko myszy).": [
+  "Each site keeps its own zoom level (Ctrl + mouse wheel).",
+  "Cada sitio conserva su propio zoom (Ctrl + rueda del ratón).",
+  "Каждый сайт сохраняет свой масштаб (Ctrl + колесо мыши).",
+  "Jede Website behält ihren eigenen Zoom (Strg + Mausrad)."
+ ],
+ "Wyczyść": [
+  "Clear",
+  "Borrar",
+  "Очистить",
+  "Löschen"
+ ],
+ "Proponuj zapisywanie haseł": [
+  "Offer to save passwords",
+  "Ofrecer guardar contraseñas",
+  "Предлагать сохранять пароли",
+  "Speichern von Passwörtern anbieten"
+ ],
+ "Po zalogowaniu Orbit zapyta, czy zapamiętać hasło, i wypełni je przy następnej wizycie. Hasła są szyfrowane w profilu Windows.": [
+  "After you sign in, Orbit asks whether to remember the password and fills it in on your next visit. Passwords are encrypted in your Windows profile.",
+  "Al iniciar sesión, Orbit pregunta si quieres recordar la contraseña y la rellena en la próxima visita. Las contraseñas se cifran en tu perfil de Windows.",
+  "После входа Orbit спросит, запомнить ли пароль, и подставит его при следующем посещении. Пароли шифруются в профиле Windows.",
+  "Nach der Anmeldung fragt Orbit, ob das Passwort gespeichert werden soll, und füllt es beim nächsten Besuch aus. Passwörter werden in deinem Windows-Profil verschlüsselt."
+ ],
+ "Wyczyść dane przeglądania": [
+  "Clear browsing data",
+  "Borrar datos de navegación",
+  "Очистить данные браузера",
+  "Browserdaten löschen"
+ ],
+ "Wybierz zakres czasu i rodzaj danych. Skrót: Ctrl+Shift+Delete.": [
+  "Choose a time range and the kind of data. Shortcut: Ctrl+Shift+Delete.",
+  "Elige un intervalo de tiempo y el tipo de datos. Atajo: Ctrl+Mayús+Supr.",
+  "Выберите период и тип данных. Сочетание: Ctrl+Shift+Delete.",
+  "Wähle einen Zeitraum und die Art der Daten. Tastenkürzel: Strg+Umschalt+Entf."
+ ],
+ "Zakres czasu": [
+  "Time range",
+  "Intervalo de tiempo",
+  "Период",
+  "Zeitraum"
+ ],
+ "Ostatnia godzina": [
+  "Last hour",
+  "Última hora",
+  "Последний час",
+  "Letzte Stunde"
+ ],
+ "Ostatnie 24 godziny": [
+  "Last 24 hours",
+  "Últimas 24 horas",
+  "Последние 24 часа",
+  "Letzte 24 Stunden"
+ ],
+ "Ostatnie 7 dni": [
+  "Last 7 days",
+  "Últimos 7 días",
+  "Последние 7 дней",
+  "Letzte 7 Tage"
+ ],
+ "Ostatnie 4 tygodnie": [
+  "Last 4 weeks",
+  "Últimas 4 semanas",
+  "Последние 4 недели",
+  "Letzte 4 Wochen"
+ ],
+ "Od początku": [
+  "All time",
+  "Desde siempre",
+  "За всё время",
+  "Gesamte Zeit"
+ ],
+ "Historia przeglądania": [
+  "Browsing history",
+  "Historial de navegación",
+  "История просмотров",
+  "Browserverlauf"
+ ],
+ "Lista pobranych plików": [
+  "Download list",
+  "Lista de descargas",
+  "Список загрузок",
+  "Downloadliste"
+ ],
+ "Ciasteczka i dane witryn": [
+  "Cookies and site data",
+  "Cookies y datos de sitios",
+  "Файлы cookie и данные сайтов",
+  "Cookies und Websitedaten"
+ ],
+ "Obrazy i pliki w pamięci podręcznej": [
+  "Cached images and files",
+  "Imágenes y archivos en caché",
+  "Изображения и файлы в кеше",
+  "Bilder und Dateien im Cache"
+ ],
+ "Zapisane hasła": [
+  "Saved passwords",
+  "Contraseñas guardadas",
+  "Сохранённые пароли",
+  "Gespeicherte Passwörter"
+ ],
+ "Czas na stronach (tylko „Od początku”)": [
+  "Time on sites (\"All time\" only)",
+  "Tiempo en sitios (solo «Desde siempre»)",
+  "Время на сайтах (только «За всё время»)",
+  "Zeit auf Websites (nur „Gesamte Zeit“)"
+ ],
+ "Wyczyść dane": [
+  "Clear data",
+  "Borrar datos",
+  "Очистить данные",
+  "Daten löschen"
+ ],
+ "Usunąć zapisane hasła z wybranego okresu? Tego nie można cofnąć.": [
+  "Delete saved passwords from the selected period? This cannot be undone.",
+  "¿Eliminar las contraseñas guardadas del periodo seleccionado? No se puede deshacer.",
+  "Удалить сохранённые пароли за выбранный период? Это нельзя отменить.",
+  "Gespeicherte Passwörter aus dem gewählten Zeitraum löschen? Das kann nicht rückgängig gemacht werden."
+ ],
+ "Czyszczenie…": [
+  "Clearing…",
+  "Borrando…",
+  "Очистка…",
+  "Wird gelöscht…"
+ ],
+ "Nie udało się wyczyścić wszystkich danych.": [
+  "Not all data could be cleared.",
+  "No se pudieron borrar todos los datos.",
+  "Не удалось очистить все данные.",
+  "Nicht alle Daten konnten gelöscht werden."
+ ],
+ "Wyczyszczono.": [
+  "Cleared.",
+  "Borrado.",
+  "Очищено.",
+  "Gelöscht."
+ ],
+ "Otwórz dowolną stronę, aby wyczyścić ciasteczka i pamięć podręczną.": [
+  "Open any page to clear cookies and the cache.",
+  "Abre cualquier página para borrar las cookies y la caché.",
+  "Откройте любую страницу, чтобы очистить cookie и кеш.",
+  "Öffne eine beliebige Seite, um Cookies und Cache zu löschen."
+ ],
+ "Nic do zaimportowania": [
+  "Nothing to import",
+  "Nada que importar",
+  "Нечего импортировать",
+  "Nichts zu importieren"
+ ],
+ "W tym profilu nie ma danych, które można przenieść.": [
+  "This profile has no data that can be transferred.",
+  "Este perfil no tiene datos que se puedan transferir.",
+  "В этом профиле нет данных, которые можно перенести.",
+  "Dieses Profil enthält keine übertragbaren Daten."
+ ]
+}

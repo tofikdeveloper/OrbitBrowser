@@ -1,0 +1,6 @@
+{
+ "Pokaż / ukryj pasek zakładek": ["Show / hide bookmarks bar", "Mostrar u ocultar la barra de marcadores", "Показать или скрыть панель закладок", "Lesezeichenleiste ein-/ausblenden"],
+ "Animacja przy uruchomieniu": ["Start-up animation", "Animación al iniciar", "Анимация при запуске", "Startanimation"],
+ "Napis Orbit pojawia się na pulpicie podczas startu przeglądarki.": ["The Orbit logo appears on the desktop while the browser starts.", "El logotipo de Orbit aparece en el escritorio mientras se inicia el navegador.", "Надпись Orbit появляется на рабочем столе во время запуска браузера.", "Der Orbit-Schriftzug erscheint beim Start des Browsers auf dem Desktop."],
+ "Przeciągnij, aby zmienić szerokość panelu": ["Drag to resize the panel", "Arrastra para cambiar el ancho del panel", "Перетащите, чтобы изменить ширину панели", "Ziehen, um die Breite des Bereichs zu ändern"]
+}

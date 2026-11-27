@@ -1,0 +1,29 @@
+{
+  "name": "orbit-rust-qa",
+  "version": "0.16.0",
+  "private": true,
+  "description": "Narzędzia testowe. Aplikacja Orbit Rust nie wymaga Node.js.",
+  "scripts": {
+    "test:ui": "node qa/panels.cjs && node qa/features.cjs && node qa/workspace.cjs && node qa/personal.cjs && node qa/interaction.cjs && node qa/known-layout.cjs && node qa/incognito.cjs && node qa/perf-native.cjs && node qa/popup-speed.cjs && node qa/profiles-favicons.cjs && node qa/youtube.cjs && node qa/tools.cjs && node qa/group-persistence.cjs && node qa/revisions14.cjs && node qa/devtools15.cjs && node qa/features15.cjs && node qa/memory-saver15.cjs && node qa/experience16.cjs",
+    "benchmark": "node qa/benchmark.cjs",
+    "test:features": "node qa/features.cjs",
+    "test:workspace": "node qa/workspace.cjs",
+    "test:personal": "node qa/personal.cjs",
+    "test:private": "node qa/incognito.cjs",
+    "test:panels-native": "node qa/perf-native.cjs",
+    "test:popup-speed": "node qa/popup-speed.cjs",
+    "test:known": "node qa/known-layout.cjs",
+    "test:profiles": "node qa/profiles-favicons.cjs",
+    "test:youtube": "node qa/youtube.cjs",
+    "test:tools": "node qa/tools.cjs && node qa/group-persistence.cjs",
+    "test:revisions": "node qa/revisions14.cjs",
+    "benchmark:memory": "node qa/memory15.cjs",
+    "test:revisions15": "node qa/devtools15.cjs && node qa/features15.cjs && node qa/memory-saver15.cjs",
+    "test:experience": "node qa/experience16.cjs",
+    "build:locales": "node qa/extract-locales16.cjs && python qa/build-locales16.py"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "playwright-core": "1.58.2"
+  }
+}

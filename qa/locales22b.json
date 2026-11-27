@@ -1,0 +1,15 @@
+{
+ "Drukuj…": ["Print…", "Imprimir…", "Печать…", "Drucken…"],
+ "Otwórz Orbit Known": ["Open Orbit Known", "Abrir Orbit Known", "Открыть Orbit Known", "Orbit Known öffnen"],
+ "Kraj": ["Country", "País", "Страна", "Land"],
+ "{0} sesji chroni szyfrowanie przeglądarki źródłowej (np. Chrome 127+). Na tych stronach zaloguj się ponownie.": ["{0} sessions are protected by the source browser's encryption (e.g. Chrome 127+). Sign in again on those sites.", "{0} sesiones están protegidas por el cifrado del navegador de origen (p. ej., Chrome 127+). Vuelve a iniciar sesión en esos sitios.", "{0} сеансов защищены шифрованием исходного браузера (например, Chrome 127+). Войдите на этих сайтах снова.", "{0} Sitzungen sind durch die Verschlüsselung des Quellbrowsers geschützt (z. B. Chrome 127+). Melde dich auf diesen Seiten erneut an."],
+ "Czas na stronach": ["Time on sites", "Tiempo en sitios", "Время на сайтах", "Zeit auf Websites"],
+ "Adresy i autouzupełnianie": ["Addresses and autofill", "Direcciones y autocompletar", "Адреса и автозаполнение", "Adressen und automatisches Ausfüllen"],
+ "Motywy": ["Themes", "Temas", "Темы", "Designs"],
+ "Źródło strony": ["Page source", "Código fuente", "Исходный код страницы", "Seitenquelltext"],
+ "Informacje o witrynie": ["Site information", "Información del sitio", "Сведения о сайте", "Website-Informationen"],
+ "Narzędzia twórcy": ["Creator tools", "Herramientas de creador", "Инструменты автора", "Creator-Werkzeuge"],
+ "Nowa karta": ["New tab", "Nueva pestaña", "Новая вкладка", "Neuer Tab"],
+ "Rozszerzenie przekracza 1 GiB po rozpakowaniu.": ["The extension is larger than 1 GiB after unpacking.", "La extensión supera 1 GiB al descomprimirse.", "Расширение после распаковки больше 1 ГиБ.", "Die Erweiterung ist entpackt größer als 1 GiB."],
+ "Pojedynczy plik rozszerzenia przekracza 512 MiB.": ["A single extension file is larger than 512 MiB.", "Un archivo de la extensión supera 512 MiB.", "Отдельный файл расширения больше 512 МиБ.", "Eine einzelne Datei der Erweiterung ist größer als 512 MiB."]
+}

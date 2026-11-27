@@ -1,0 +1,9 @@
+{
+ "Szukaj ponownie": ["Search again", "Buscar de nuevo", "Искать снова", "Erneut suchen"],
+ "Nie znaleziono przeglądarek na tym komputerze. Możesz pominąć ten krok.": ["No browsers were found on this computer. You can skip this step.", "No se encontraron navegadores en este equipo. Puedes omitir este paso.", "На этом компьютере не найдено браузеров. Этот шаг можно пропустить.", "Auf diesem Computer wurden keine Browser gefunden. Du kannst diesen Schritt überspringen."],
+ "Przenoszenie danych…": ["Moving your data…", "Trasladando tus datos…", "Перенос данных…", "Daten werden übertragen…"],
+ "Gotowe! Przeniesiono {0} zakładek i {1} wpisów historii.": ["Done! Moved {0} bookmarks and {1} history entries.", "¡Listo! Se trasladaron {0} marcadores y {1} entradas del historial.", "Готово! Перенесено закладок: {0}, записей истории: {1}.", "Fertig! {0} Lesezeichen und {1} Verlaufseinträge übertragen."],
+ "Do przeniesienia: {0} zakładek i {1} wpisów historii.": ["Ready to move: {0} bookmarks and {1} history entries.", "Listo para trasladar: {0} marcadores y {1} entradas del historial.", "К переносу: закладок — {0}, записей истории — {1}.", "Bereit zum Übertragen: {0} Lesezeichen und {1} Verlaufseinträge."],
+ "Wybierz przeglądarkę, z której chcesz przenieść dane.": ["Choose the browser you want to move your data from.", "Elige el navegador desde el que quieres trasladar tus datos.", "Выберите браузер, из которого нужно перенести данные.", "Wähle den Browser, aus dem du deine Daten übertragen möchtest."],
+ "Przenieś dane": ["Move data", "Trasladar datos", "Перенести данные", "Daten übertragen"]
+}
