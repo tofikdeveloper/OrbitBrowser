@@ -2,12 +2,13 @@
   <img src="https://i.imgur.com/HPWhA6P.png" width="160" alt="Orbit Logo" />
 </p>
 
-<h1 align="center">Orbit</h1>
+<h1 align="center">Orbit Browser</h1>
 <p align="center"><strong>Your Browser, Your Orbit</strong></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-alpha-orange" alt="Alpha" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT" />
+  <img src="https://img.shields.io/badge/Open-Source-blue" alt="OpenSource" />
 </p>
 
 <p align="center">
@@ -66,7 +67,7 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 
 ## Installation
 
-*(Installation instructions will be added once the first release is published.)*
+Download from releases, the newest update.
 
 ## Contributing
 
