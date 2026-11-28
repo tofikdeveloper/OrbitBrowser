@@ -35,6 +35,12 @@
           list.append(row);
           return;
         }
+        if (item.kind === 'answer' && window.__orbitAnswer28) {
+          const row28 = window.__orbitAnswer28(item, i);
+          row28.addEventListener('pointerdown', e => { e.preventDefault(); act('omnibox-pick', i); });
+          list.append(row28);
+          return;
+        }
         const mark = el('span', 'x18-omni-icon');
         if (item.kind === 'search' || item.kind === 'url') mark.append(glyph(KIND[item.kind][0]));
         else window.OrbitFavicon?.set(mark, item.url);

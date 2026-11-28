@@ -174,12 +174,24 @@ pub fn install(
             };
             let mut protection = shared.borrow_mut();
             if let Some(category) = protection.category_method(&url, &source, kind, &method) {
-                let response = env.CreateWebResourceResponse(
-                    None,
-                    204,
-                    &HSTRING::from("Blocked by Orbit"),
-                    &HSTRING::from("Cache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\n"),
-                )?;
+                let response = match youtube_decoy(&url, &source) {
+                    // YouTube checks its ad scripts loaded: answer with a harmless stand-in
+                    Some((status, body, kind)) => {
+                        let stream = windows::Win32::UI::Shell::SHCreateMemStream(Some(body));
+                        env.CreateWebResourceResponse(
+                            stream.as_ref(),
+                            status,
+                            &HSTRING::from("OK"),
+                            &HSTRING::from(format!("Content-Type: {kind}\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\n")),
+                        )?
+                    }
+                    None => env.CreateWebResourceResponse(
+                        None,
+                        204,
+                        &HSTRING::from("Blocked by Orbit"),
+                        &HSTRING::from("Cache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\n"),
+                    )?,
+                };
                 args.SetResponse(&response)?;
                 let counts = protection.counts.entry(id).or_default();
                 if category == "ad" {
@@ -251,6 +263,12 @@ mod tests {
             )
             .is_none()
         );
+        let yt = "https://www.youtube.com/watch?v=x";
+        assert_eq!(p.category("https://static.doubleclick.net/instream/ad_status.js", yt, "script"), Some("ad"));
+        assert_eq!(youtube_decoy("https://static.doubleclick.net/instream/ad_status.js", yt).unwrap().1, b"window.google_ad_status=1;");
+        assert!(youtube_decoy("https://googleads.g.doubleclick.net/pagead/id", yt).is_some());
+        assert!(youtube_decoy("https://static.doubleclick.net/instream/ad_status.js", "https://example.com/").is_none());
+        assert!(youtube_decoy("https://googleads.g.doubleclick.net/pagead/ads?x=1", yt).is_none());
         p.prefs.protection_exceptions.push("example.com".into());
         assert!(
             p.category(
@@ -311,6 +329,21 @@ pub fn youtube_script(prefs: &Preferences) -> String {
         include_str!("../ui/youtube-protection.js"),
         json!({"blockAds":prefs.block_ads,"exceptions":prefs.protection_exceptions})
     )
+}
+
+/// Stand-ins for the ad requests YouTube uses to spot ad blockers. They load
+/// no ads: the script only says ads are available, the id request gets an
+/// empty answer.
+pub fn youtube_decoy(url: &str, source: &str) -> Option<(i32, &'static [u8], &'static str)> {
+    if !youtube_url(source) {
+        return None;
+    }
+    let u = url::Url::parse(url).ok()?;
+    match (u.host_str()?, u.path()) {
+        ("static.doubleclick.net", "/instream/ad_status.js") => Some((200, b"window.google_ad_status=1;", "application/javascript")),
+        ("googleads.g.doubleclick.net", "/pagead/id") => Some((200, b"{\"id\":\"\"}", "application/json")),
+        _ => None,
+    }
 }
 
 pub fn youtube_url(url: &str) -> bool {

@@ -55,6 +55,15 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 - **Custom look with liquid glass**  
   Choose accent and toolbar colors, tab and address bar shapes, fonts and a liquid glass effect.
 
+- **Quick answers**  
+  Type a sum, a percentage, a unit or currency conversion, or "time in Tokyo" into the address bar and see the answer right away.
+
+- **Highlighter and volume mixer**  
+  Highlight text on any page in four colours (it comes back when you return), and set a separate volume for every tab.
+
+- **Privacy grade and achievements**  
+  Every site gets a grade from A to F based on its trackers, third parties and fingerprinting. Local badges reward how you use Orbit, and Orbit Runner keeps you company when the internet is gone.
+
 - **Privacy First**  
   No telemetry. No data sent to advertisers. Your browsing stays yours.
 

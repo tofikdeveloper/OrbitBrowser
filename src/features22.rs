@@ -518,7 +518,7 @@ impl Engine {
         }
     }
 
-    fn push_omni22(&self) {
+    pub(crate) fn push_omni22(&self) {
         if let (Some(view), true) = (&self.x22.omni, self.x22.omni_shown) {
             let script = format!("window.__orbitEvent?.('state',{});", self.panel_state("omnibox"));
             let _ = view.evaluate_script(&script);
@@ -567,8 +567,8 @@ impl Engine {
 
     fn merge_omnibox22(&mut self) {
         let q = self.x18.omnibox_query.trim().to_lowercase();
-        let mut head: Vec<Value> = self.x22.local.iter().filter(|i| matches!(i["kind"].as_str(), Some("url" | "search"))).cloned().collect();
-        let rest: Vec<Value> = self.x22.local.iter().filter(|i| !matches!(i["kind"].as_str(), Some("url" | "search"))).cloned().collect();
+        let mut head: Vec<Value> = self.x22.local.iter().filter(|i| matches!(i["kind"].as_str(), Some("answer" | "url" | "search"))).cloned().collect();
+        let rest: Vec<Value> = self.x22.local.iter().filter(|i| !matches!(i["kind"].as_str(), Some("answer" | "url" | "search"))).cloned().collect();
         if self.x22.remote_query.trim().to_lowercase() == q && !q.is_empty() {
             let mut n = 0;
             for s in &self.x22.remote {
@@ -755,7 +755,9 @@ impl Engine {
                     self.hide_omni22();
                     if let Some(item) = item {
                         self.close_app();
-                        if let Some(id) = item["tab"].as_u64() {
+                        if item["kind"] == "answer" {
+                            self.pick_answer28(&item);
+                        } else if let Some(id) = item["tab"].as_u64() {
                             self.action("select-tab", json!(id));
                         } else if let Some(url) = item["url"].as_str() {
                             self.navigate(url);

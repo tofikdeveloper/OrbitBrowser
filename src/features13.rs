@@ -265,6 +265,7 @@ impl Engine {
                     (x, top, w, h)
                 };
                 if shown {
+                    let tx = if split.is_none() && tab.id == self.active { tx + self.slide_offset28() } else { tx };
                     let _ = view.set_bounds(Rect {
                         position: wry::dpi::LogicalPosition::new(tx, ty).into(),
                         size: wry::dpi::LogicalSize::new(tw, th).into(),

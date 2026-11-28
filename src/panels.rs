@@ -147,7 +147,7 @@ impl Engine {
         if !matches!(route, "capture-select" | "capture-toast") {
             self.hide_social();
         }
-        let drawer = matches!(route, "control" | "history" | "bookmarks" | "notes");
+        let drawer = matches!(route, "control" | "history" | "bookmarks" | "notes" | "highlights");
         let popup = popup_route(route);
         let hash = address
             .split_once('#')

@@ -606,6 +606,9 @@ impl Engine {
                     &self.store.history,
                     &self.store.preferences.search_engine,
                 );
+                if let Some(row) = self.answer28(&query) {
+                    self.x18.omnibox.insert(0, row);
+                }
                 self.x18.omnibox_query = query;
                 self.x18.omnibox_selected = -1;
                 if self.x18.omnibox.len() <= 1 && !self.x18.omnibox.iter().any(|i| i["kind"] == "url") {
@@ -644,7 +647,9 @@ impl Engine {
                 self.x18.omnibox.clear();
                 self.close_app();
                 if let Some(item) = item {
-                    if let Some(id) = item["tab"].as_u64() {
+                    if item["kind"] == "answer" {
+                        self.pick_answer28(&item);
+                    } else if let Some(id) = item["tab"].as_u64() {
                         self.action("select-tab", json!(id));
                     } else if let Some(url) = item["url"].as_str() {
                         self.navigate(url);
