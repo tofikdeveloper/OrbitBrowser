@@ -63,6 +63,8 @@ pub fn response(_id: &str, request: Request<Vec<u8>>) -> Response<Cow<'static, [
         ("shell" | "assets", "features25.css") => (include_bytes!("../ui/features25.css"), "text/css", 200),
         ("shell", "features25-shell.js") => (include_bytes!("../ui/features25-shell.js"), "text/javascript", 200),
         ("assets", "features25-internal.js") => (include_bytes!("../ui/features25-internal.js"), "text/javascript", 200),
+        ("assets", "features26.css") => (include_bytes!("../ui/features26.css"), "text/css", 200),
+        ("assets", "features26-internal.js") => (include_bytes!("../ui/features26-internal.js"), "text/javascript", 200),
         ("shell" | "assets", "features23.css") => (include_bytes!("../ui/features23.css"), "text/css", 200),
         ("shell" | "assets", "contrast24.js") => (include_bytes!("../ui/contrast24.js"), "text/javascript", 200),
         ("shell", "features23-shell.js") => (include_bytes!("../ui/features23-shell.js"), "text/javascript", 200),

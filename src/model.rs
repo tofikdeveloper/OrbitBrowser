@@ -12,7 +12,7 @@ pub const PAGES: &[(&str, &str)] = &[
     ("omnibox", "Podpowiedzi"),
     ("bookmark-folder", "Folder zakładek"),
     ("bookmark-menu", "Menu zakładek"),
-    ("nav-history", "Historia karty"), ("permission23", "Uprawnienia strony"), ("prompt25", "Pytanie strony"), ("passwords", "Hasła"),
+    ("nav-history", "Historia karty"), ("permission23", "Uprawnienia strony"), ("prompt25", "Pytanie strony"), ("passwords", "Hasła"), ("phone", "Połącz telefon"),
     ("tab-search", "Szukaj w kartach"),
     ("devkit", "Narzędzia twórcy"),
     ("source", "Źródło strony"),

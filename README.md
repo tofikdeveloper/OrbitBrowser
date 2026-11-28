@@ -46,6 +46,9 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 - **Orbit Known**  
   Open the sidebar and ask one of three AI agents to summarize the current page or extract the key points — all locally and privately.
 
+- **Connect your phone**  
+  Scan a QR code with Orbit for Android to sync bookmarks and open tabs straight over your Wi-Fi, end-to-end encrypted, with no server in between.
+
 - **Privacy First**  
   No telemetry. No data sent to advertisers. Your browsing stays yours.
 

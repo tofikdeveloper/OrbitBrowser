@@ -1,0 +1,122 @@
+{
+ "Połącz telefon": [
+  "Connect phone",
+  "Conectar teléfono",
+  "Подключить телефон",
+  "Handy verbinden"
+ ],
+ "Orbit na Androidzie.": [
+  "Orbit for Android.",
+  "Orbit para Android.",
+  "Orbit для Android.",
+  "Orbit für Android."
+ ],
+ "Kod QR do połączenia telefonu": [
+  "QR code for connecting your phone",
+  "Código QR para conectar el teléfono",
+  "QR-код для подключения телефона",
+  "QR-Code zum Verbinden des Handys"
+ ],
+ "Zakładki i otwarte karty przechodzą między Orbit na komputerze i Orbit na Androidzie bezpośrednio przez Twoją sieć Wi-Fi, zaszyfrowane, bez żadnego serwera.": [
+  "Bookmarks and open tabs move between Orbit on your computer and Orbit for Android directly over your Wi-Fi, encrypted, without any server.",
+  "Los marcadores y las pestañas abiertas pasan entre Orbit en el ordenador y Orbit para Android directamente por tu Wi-Fi, cifrados y sin ningún servidor.",
+  "Закладки и открытые вкладки передаются между Orbit на компьютере и Orbit для Android напрямую через вашу сеть Wi-Fi, в зашифрованном виде и без серверов.",
+  "Lesezeichen und offene Tabs wandern zwischen Orbit auf dem Computer und Orbit für Android direkt über dein WLAN – verschlüsselt und ohne Server."
+ ],
+ "Jak połączyć": [
+  "How to connect",
+  "Cómo conectar",
+  "Как подключить",
+  "So verbindest du"
+ ],
+ "Otwórz Orbit na telefonie.": [
+  "Open Orbit on your phone.",
+  "Abre Orbit en el teléfono.",
+  "Откройте Orbit на телефоне.",
+  "Öffne Orbit auf dem Handy."
+ ],
+ "Wejdź w Menu → Ustawienia → Połącz z komputerem.": [
+  "Go to Menu → Settings → Connect a computer.",
+  "Ve a Menú → Ajustes → Conectar un ordenador.",
+  "Откройте Меню → Настройки → Подключить компьютер.",
+  "Gehe zu Menü → Einstellungen → Computer verbinden."
+ ],
+ "Zeskanuj ten kod. Później wystarczy „Synchronizuj teraz”, gdy ta strona jest otwarta.": [
+  "Scan this code. Later, “Sync now” is enough while this page is open.",
+  "Escanea este código. Después basta con «Sincronizar ahora» mientras esta página esté abierta.",
+  "Отсканируйте этот код. Потом достаточно нажать «Синхронизировать», пока эта страница открыта.",
+  "Scanne diesen Code. Danach reicht „Jetzt synchronisieren“, solange diese Seite geöffnet ist."
+ ],
+ "Telefon i komputer muszą być w tej samej sieci. Windows może zapytać o dostęp Orbit do sieci prywatnej — zezwól na niego.": [
+  "Your phone and computer must be on the same network. Windows may ask whether Orbit can use private networks — allow it.",
+  "El teléfono y el ordenador deben estar en la misma red. Windows puede preguntar si Orbit puede usar redes privadas: permítelo.",
+  "Телефон и компьютер должны быть в одной сети. Windows может спросить, разрешить ли Orbit доступ к частным сетям, — разрешите.",
+  "Handy und Computer müssen im selben Netzwerk sein. Windows fragt eventuell, ob Orbit private Netzwerke nutzen darf – erlaube es."
+ ],
+ "Nowy kod (rozłącz telefon)": [
+  "New code (disconnect phone)",
+  "Nuevo código (desconectar teléfono)",
+  "Новый код (отключить телефон)",
+  "Neuer Code (Handy trennen)"
+ ],
+ "Kliknij ponownie — telefon trzeba będzie połączyć od nowa": [
+  "Click again — the phone will need to be connected again",
+  "Haz clic de nuevo: habrá que volver a conectar el teléfono",
+  "Нажмите ещё раз — телефон придётся подключить заново",
+  "Klicke erneut – das Handy muss neu verbunden werden"
+ ],
+ "Otwórz wszystkie": [
+  "Open all",
+  "Abrir todas",
+  "Открыть все",
+  "Alle öffnen"
+ ],
+ "przed chwilą": [
+  "just now",
+  "hace un momento",
+  "только что",
+  "gerade eben"
+ ],
+ "{n} min temu": [
+  "{n} min ago",
+  "hace {n} min",
+  "{n} мин назад",
+  "vor {n} Min."
+ ],
+ "Ten komputer nie jest połączony z żadną siecią. Połącz go z Wi-Fi lub kablem i otwórz tę stronę ponownie.": [
+  "This computer isn't connected to a network. Connect it to Wi-Fi or a cable and open this page again.",
+  "Este ordenador no está conectado a ninguna red. Conéctalo por Wi-Fi o cable y vuelve a abrir esta página.",
+  "Этот компьютер не подключён к сети. Подключите его к Wi-Fi или кабелем и откройте эту страницу снова.",
+  "Dieser Computer ist mit keinem Netzwerk verbunden. Verbinde ihn per WLAN oder Kabel und öffne diese Seite erneut."
+ ],
+ "Orbit nie może nasłuchiwać w sieci. Sprawdź zaporę Windows i spróbuj ponownie.": [
+  "Orbit can't listen on the network. Check Windows Firewall and try again.",
+  "Orbit no puede escuchar en la red. Revisa el Firewall de Windows e inténtalo de nuevo.",
+  "Orbit не может принимать подключения в сети. Проверьте брандмауэр Windows и повторите попытку.",
+  "Orbit kann im Netzwerk nicht empfangen. Prüfe die Windows-Firewall und versuche es erneut."
+ ],
+ "Czeka na telefon pod adresem {a}": [
+  "Waiting for your phone at {a}",
+  "Esperando el teléfono en {a}",
+  "Ожидание телефона по адресу {a}",
+  "Wartet auf das Handy unter {a}"
+ ],
+ "Łączenie…": [
+  "Connecting…",
+  "Conectando…",
+  "Подключение…",
+  "Verbinden…"
+ ],
+ "Ostatnia synchronizacja: {t}. Nowe zakładki w folderze „Telefon”: {a}. Wysłano na telefon — zakładki: {b}, karty: {c}.": [
+  "Last sync: {t}. New bookmarks in the “Phone” folder: {a}. Sent to the phone — bookmarks: {b}, tabs: {c}.",
+  "Última sincronización: {t}. Marcadores nuevos en la carpeta «Phone»: {a}. Enviado al teléfono — marcadores: {b}, pestañas: {c}.",
+  "Последняя синхронизация: {t}. Новых закладок в папке «Phone»: {a}. Отправлено на телефон — закладки: {b}, вкладки: {c}.",
+  "Letzte Synchronisierung: {t}. Neue Lesezeichen im Ordner „Phone“: {a}. An das Handy gesendet – Lesezeichen: {b}, Tabs: {c}."
+ ],
+ "Na telefonie nie ma otwartych kart.": [
+  "No tabs are open on the phone.",
+  "No hay pestañas abiertas en el teléfono.",
+  "На телефоне нет открытых вкладок.",
+  "Auf dem Handy sind keine Tabs geöffnet."
+ ]
+}

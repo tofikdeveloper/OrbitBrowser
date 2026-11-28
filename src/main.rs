@@ -18,6 +18,7 @@ mod features22;
 mod features23;
 mod features24;
 mod features25;
+mod features26;
 mod gestures13;
 mod groups15;
 mod imports;
@@ -195,6 +196,7 @@ struct Engine {
     x23: features23::Extra23,
     x24: features24::Extra24,
     x25: features25::Extra25,
+    x26: features26::Extra26,
 }
 const SAFE_JS: &str = "window.top===window&&location.origin==='https://orbit.shell'&&(location.pathname==='/index.html'||location.pathname.startsWith('/panels/'))";
 fn popup_route(route: &str) -> bool {
@@ -350,6 +352,7 @@ impl Engine {
             x23: features23::Extra23::default(),
             x24: features24::Extra24::default(),
             x25: features25::Extra25::default(),
+            x26: features26::Extra26::default(),
         };
         if let Ok(bytes) = std::fs::read(engine.store.dir.join("wallpaper.jpg")) {
             if bytes.len() <= 4_000_000 {
@@ -576,6 +579,7 @@ impl Engine {
         self.panel_state19(route, &mut state);
         self.panel_state20(route, &mut state);
         self.panel_state25(route, &mut state);
+        self.panel_state26(route, &mut state);
         if route != "bookmarks" {
             state["bookmarks"] = json!([]);
         }
@@ -1440,7 +1444,7 @@ impl Engine {
         self.tick18();
     }
     fn action(&mut self, action: &str, value: Value) {
-        if self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
+        if self.action26(action, &value) || self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
             return;
         }
         if self.action17(action, &value) {
@@ -2294,7 +2298,7 @@ impl Engine {
             Event::ShortcutValue(action, value) => self.action(&action, value),
             Event::Feature18(kind, value) => self.event18(&kind, value),
             Event::Feature20(kind, value) => {
-                if !self.event25(&kind, &value) {
+                if !self.event26(&kind, &value) && !self.event25(&kind, &value) {
                     self.event20(&kind, value)
                 }
             }
@@ -2514,6 +2518,7 @@ impl Engine {
         self.tick23();
         self.tick24();
         self.tick25();
+        self.tick26();
         if !self.store.preferences.sleeping_tabs {
             return;
         }
