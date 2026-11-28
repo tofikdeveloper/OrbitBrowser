@@ -132,7 +132,7 @@ pub fn clean_look(v: &Value) -> Value {
     })
 }
 
-fn today() -> String {
+pub(crate) fn today() -> String {
     use windows::Win32::System::SystemInformation::GetLocalTime;
     let t = unsafe { GetLocalTime() };
     format!("{:04}-{:02}-{:02}", t.wYear, t.wMonth, t.wDay)

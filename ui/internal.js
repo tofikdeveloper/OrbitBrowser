@@ -138,6 +138,7 @@ $('#confirm-cancel').addEventListener('click', () => $('#confirm-dialog').close(
 $('#confirm-accept').addEventListener('click', () => { $('#confirm-dialog').close(); act(confirmAction === 'history' ? 'history-clear' : 'preferences-reset'); });
 $('#confirm-dialog').addEventListener('click', event => { if (event.target === $('#confirm-dialog')) { const rect = event.target.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close(); } });
 Object.entries(pages).forEach(([key, [title, name, description]]) => {
+  if (key === 'themes') return; // Custom look in Appearance replaces the theme gallery
   const link = element('a', 'url-card'); link.href = `orbit://${key}`;
   const badge = element('span', 'url-icon'); badge.append(icon(name));
   link.append(badge, element('h3', '', title), element('code', '', `orbit://${key}`), element('p', '', description), icon('arrow')); $('#url-list').append(link);

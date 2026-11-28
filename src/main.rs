@@ -19,6 +19,7 @@ mod features23;
 mod features24;
 mod features25;
 mod features26;
+mod features27;
 mod gestures13;
 mod groups15;
 mod imports;
@@ -197,6 +198,7 @@ struct Engine {
     x24: features24::Extra24,
     x25: features25::Extra25,
     x26: features26::Extra26,
+    x27: features27::Extra27,
 }
 const SAFE_JS: &str = "window.top===window&&location.origin==='https://orbit.shell'&&(location.pathname==='/index.html'||location.pathname.startsWith('/panels/'))";
 fn popup_route(route: &str) -> bool {
@@ -353,6 +355,7 @@ impl Engine {
             x24: features24::Extra24::default(),
             x25: features25::Extra25::default(),
             x26: features26::Extra26::default(),
+            x27: features27::Extra27::default(),
         };
         if let Ok(bytes) = std::fs::read(engine.store.dir.join("wallpaper.jpg")) {
             if bytes.len() <= 4_000_000 {
@@ -506,6 +509,7 @@ impl Engine {
         result["x23"] = self.state23();
         result["x24"] = self.state24();
         result["x25"] = self.state25();
+        result["x27"] = self.state27();
         result["tools"]["split"] = json!(self.split_shown20());
         if matches!(scope, "themes" | "all") && !self.incognito {
             result["themes"] =
@@ -1444,7 +1448,7 @@ impl Engine {
         self.tick18();
     }
     fn action(&mut self, action: &str, value: Value) {
-        if self.action26(action, &value) || self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
+        if self.action27(action, &value) || self.action26(action, &value) || self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
             return;
         }
         if self.action17(action, &value) {
@@ -2298,7 +2302,7 @@ impl Engine {
             Event::ShortcutValue(action, value) => self.action(&action, value),
             Event::Feature18(kind, value) => self.event18(&kind, value),
             Event::Feature20(kind, value) => {
-                if !self.event26(&kind, &value) && !self.event25(&kind, &value) {
+                if !self.event27(&kind, &value) && !self.event26(&kind, &value) && !self.event25(&kind, &value) {
                     self.event20(&kind, value)
                 }
             }
@@ -2519,6 +2523,7 @@ impl Engine {
         self.tick24();
         self.tick25();
         self.tick26();
+        self.tick27();
         if !self.store.preferences.sleeping_tabs {
             return;
         }

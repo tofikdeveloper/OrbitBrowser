@@ -349,6 +349,8 @@
     row(t('Efekt szkła'), glass);
     const reset = btn('text-button l20-reset', t('Przywróć domyślny wygląd'), () => { lookDraft = { enabled: false }; act('look', lookDraft); });
     c.append(reset);
+    const kept = el('p', 'l20-kept', t('Wyłączony wygląd zostaje zapisany — włącz go ponownie, aby wrócić do swoich ustawień.'));
+    card.querySelector('.setting-row > div')?.append(kept);
     card.querySelector('#l20-enabled').addEventListener('click', e => set('enabled', e.currentTarget.getAttribute('aria-checked') !== 'true'));
     return card;
   }
@@ -363,7 +365,7 @@
     card.querySelector('#l20-glass').setAttribute('aria-checked', String(Boolean(look.glass)));
     const pv = card.querySelector('.l20-preview');
     pv.style.setProperty('--pa', look.accent); pv.style.setProperty('--pb', look.base); pv.style.setProperty('--pr', (look.radius ?? 10) + 'px');
-    pv.dataset.tabs = look.tabs; pv.dataset.address = look.address; pv.dataset.font = look.font;
+    pv.dataset.tabs = look.tabs; pv.dataset.address = look.address; pv.dataset.font = look.font; pv.dataset.glass = String(Boolean(look.glass));
   }
   function settingsSection(id, title, keywords, html) {
     const sec = el('section', 'settings-section'); sec.id = id; sec.hidden = true; sec.dataset.keywords = keywords;

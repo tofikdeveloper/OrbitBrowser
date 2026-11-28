@@ -49,6 +49,12 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 - **Connect your phone**  
   Scan a QR code with Orbit for Android to sync bookmarks and open tabs straight over your Wi-Fi, end-to-end encrypted, with no server in between.
 
+- **New tab widgets**  
+  Put a clock, the weather, your time on sites and blocked ads and trackers on the new tab page, and drag each one to the corner you like.
+
+- **Custom look with liquid glass**  
+  Choose accent and toolbar colors, tab and address bar shapes, fonts and a liquid glass effect.
+
 - **Privacy First**  
   No telemetry. No data sent to advertisers. Your browsing stays yours.
 
