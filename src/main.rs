@@ -22,6 +22,7 @@ mod features26;
 mod features27;
 mod answers28;
 mod features28;
+mod features29;
 mod gestures13;
 mod groups15;
 mod imports;
@@ -202,6 +203,7 @@ struct Engine {
     x26: features26::Extra26,
     x27: features27::Extra27,
     x28: features28::Extra28,
+    x29: features29::Extra29,
 }
 const SAFE_JS: &str = "window.top===window&&location.origin==='https://orbit.shell'&&(location.pathname==='/index.html'||location.pathname.startsWith('/panels/'))";
 fn popup_route(route: &str) -> bool {
@@ -267,7 +269,7 @@ impl Engine {
         let p = proxy.clone();
         let chrome = WebViewBuilder::new_with_web_context(&mut context)
             .with_https_scheme(true)
-            .with_additional_browser_args(format!("--autoplay-policy=document-user-activation-required --disable-features=msEdgeSidebarV2,SpareRendererForSitePerProcess,BackForwardCache --lang={}",experience16::locale(&store.preferences.ui_language)))
+            .with_additional_browser_args(format!("--autoplay-policy=document-user-activation-required --disable-features=msEdgeSidebarV2,SpareRendererForSitePerProcess,BackForwardCache --lang={}{}",experience16::locale(&store.preferences.ui_language),features29::gpu_args(store.preferences.hardware_acceleration)))
             .with_browser_extensions_enabled(!incognito)
             .with_profile_name("OrbitUI")
             .with_incognito(incognito)
@@ -361,6 +363,7 @@ impl Engine {
             x26: features26::Extra26::default(),
             x27: features27::Extra27::default(),
             x28: features28::Extra28::default(),
+            x29: features29::Extra29::default(),
         };
         if let Ok(bytes) = std::fs::read(engine.store.dir.join("wallpaper.jpg")) {
             if bytes.len() <= 4_000_000 {
@@ -375,6 +378,7 @@ impl Engine {
         engine.init19();
         engine.init20();
         engine.init21();
+        engine.started29();
         engine.open_app(
             if incognito {
                 "orbit://menu"
@@ -518,6 +522,7 @@ impl Engine {
         result["x25"] = self.state25();
         result["x27"] = self.state27();
         result["x28"] = self.state28(scope);
+        result["x29"] = self.state29(scope);
         result["tools"]["split"] = json!(self.split_shown20());
         if matches!(scope, "themes" | "all") && !self.incognito {
             result["themes"] =
@@ -781,7 +786,7 @@ impl Engine {
             } else if panel.route == "capture-toast" {
                 174.0
             } else if panel.route == "tab-preview" {
-                235.0
+                262.0
             } else if panel.route == "group-list" {
                 (110.0
                     + self
@@ -825,7 +830,7 @@ impl Engine {
             let (x, y, width, height) = if panel.route == "capture-select" {
                 let r = self.extra.capture.rect;
                 (r[0], r[1], r[2], r[3])
-            } else if let Some(bounds) = self.layout28(&panel.route, logical.width, logical.height).or_else(|| self.layout25(&panel.route, logical.width, logical.height)).or_else(|| self.layout23(&panel.route, logical.width, logical.height)).or_else(|| self.layout22(&panel.route, logical.width, logical.height)).or_else(|| self.layout20(&panel.route, logical.width, logical.height)).or_else(|| self.layout19(&panel.route, logical.width, logical.height)).or_else(|| self.layout18(&panel.route, logical.width, logical.height)) {
+            } else if let Some(bounds) = self.layout29(&panel.route, logical.width, logical.height).or_else(|| self.layout28(&panel.route, logical.width, logical.height)).or_else(|| self.layout25(&panel.route, logical.width, logical.height)).or_else(|| self.layout23(&panel.route, logical.width, logical.height)).or_else(|| self.layout22(&panel.route, logical.width, logical.height)).or_else(|| self.layout20(&panel.route, logical.width, logical.height)).or_else(|| self.layout19(&panel.route, logical.width, logical.height)).or_else(|| self.layout18(&panel.route, logical.width, logical.height)) {
                 bounds
             } else {
                 (x, y, width, height)
@@ -944,6 +949,10 @@ impl Engine {
                 } else if !web_url(&url) && !local_file(&url) {
                     // mailto:, tel:, zoommtg:… — WebView2 asks before opening the app
                     return features23::external_scheme(&url);
+                }
+                if !internal && web_url(&url) && features29::lookalike(&url).is_some() && !url::Url::parse(&url).ok().and_then(|u| u.host_str().map(features29::host_allowed)).unwrap_or(false) {
+                    let _ = p2.send_event(Event::Feature20("phish29".into(), json!({"id": id, "url": url})));
+                    return false;
                 }
                 source_internal.set(internal);
                 let _ = p2.send_event(Event::Loading(id, url));
@@ -1109,6 +1118,7 @@ impl Engine {
             self.document_scripts.remove(&id);
             self.protection.borrow_mut().forget(id);
             self.closed28(id);
+            self.closed29(id);
             if self.tabs.is_empty() && self.incognito {
                 self.closed = true;
                 return;
@@ -1461,7 +1471,7 @@ impl Engine {
         self.tick18();
     }
     fn action(&mut self, action: &str, value: Value) {
-        if self.action28(action, &value) || self.action27(action, &value) || self.action26(action, &value) || self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
+        if self.action29(action, &value) || self.action28(action, &value) || self.action27(action, &value) || self.action26(action, &value) || self.action25(action, &value) || self.action24(action, &value) || self.action23(action, &value) || self.action22(action, &value) || self.action21(action, &value) || self.action20(action, &value) || self.action19(action, &value) || self.action18(action, &value) {
             return;
         }
         if self.action17(action, &value) {
@@ -1535,7 +1545,21 @@ impl Engine {
                     value[1].as_f64().unwrap_or(700.0).clamp(560.0, 1600.0),
                 ));
             }
+            "panel-routed" => {
+                // Only the route that was asked for counts: a page that has just
+                // loaded also reports the route it was created with.
+                if self.x29.route_pending.as_ref().is_some_and(|(route, hash, _)| {
+                    value[0].as_str() == Some(route) && value[1].as_str().unwrap_or("") == hash
+                }) {
+                    self.x29.route_pending = None;
+                }
+            }
             "panel-ready" => {
+                // A page that finished loading before it got its route (for example
+                // orbit://settings#appearance right after start) gets it now.
+                if let (Some((_, _, script)), Some(panel)) = (self.x29.route_pending.take(), self.app_panel.as_ref()) {
+                    let _ = panel.view.evaluate_script(&script);
+                }
                 if let Some(panel) = self.app_panel.as_mut().or(self.idle_panel.as_mut()) {
                     if value.as_str().is_some_and(|r| {
                         r == panel.route
@@ -2251,7 +2275,7 @@ impl Engine {
                         .and_then(|v| v.url().ok())
                         .is_some_and(|url| trusted_origin(&url, sender == 0));
                 if !trusted {
-                    if sender != 0 && !self.page_message28(sender, &body) && !self.page_message25(sender, &origin, &body) && !self.page_message22(sender, &body) && !self.page_message20(sender, &body) {
+                    if sender != 0 && !self.page_message29(sender, &body) && !self.page_message28(sender, &body) && !self.page_message25(sender, &origin, &body) && !self.page_message22(sender, &body) && !self.page_message20(sender, &body) {
                         self.page_message19(sender, &body);
                     }
                     return;
@@ -2317,7 +2341,7 @@ impl Engine {
             Event::ShortcutValue(action, value) => self.action(&action, value),
             Event::Feature18(kind, value) => self.event18(&kind, value),
             Event::Feature20(kind, value) => {
-                if !self.event28(&kind, &value) && !self.event27(&kind, &value) && !self.event26(&kind, &value) && !self.event25(&kind, &value) {
+                if !self.event29(&kind, &value) && !self.event28(&kind, &value) && !self.event27(&kind, &value) && !self.event26(&kind, &value) && !self.event25(&kind, &value) {
                     self.event20(&kind, value)
                 }
             }
@@ -2347,6 +2371,7 @@ impl Engine {
             Event::Loading(id, url) => {
                 self.protection.borrow_mut().reset(id);
                 self.loading28(id);
+                self.loading29(id);
                 if let Some(tab) = self
                     .tabs
                     .iter_mut()
@@ -2375,6 +2400,7 @@ impl Engine {
                 self.broadcast();
             }
             Event::Completed(id, url, success) => {
+                let url = self.completed29(id, success, url);
                 if let Some(tab) = self
                     .tabs
                     .iter_mut()
@@ -2541,6 +2567,7 @@ impl Engine {
         self.tick26();
         self.tick27();
         self.tick28();
+        self.tick29();
         if !self.store.preferences.sleeping_tabs {
             return;
         }
@@ -2665,6 +2692,7 @@ impl ApplicationHandler<Event> for Orbit {
     }
 }
 fn main() {
+    features29::wait_for_restart();
     // one taskbar button and name ("Orbit Browser"), matching the installer's shortcuts
     unsafe {
         let _ = windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID(&windows::core::HSTRING::from(features24::APP_ID));

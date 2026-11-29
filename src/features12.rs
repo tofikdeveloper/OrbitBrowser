@@ -2,13 +2,14 @@ use super::*;
 impl Engine {
     pub fn document_script(&self) -> String {
         format!(
-            "{}\n{}\n{}\n{}\n{}\n{}",
+            "{}\n{}\n{}\n{}\n{}\n{}\n{}",
             self.page_options_script(),
             protection::youtube_script(&self.store.preferences),
             include_str!("../ui/gesture-page.js"),
             self.document_script19(),
             self.document_script20(),
-            self.document_script28()
+            self.document_script28(),
+            self.document_script29()
         )
     }
     pub fn ensure_favicons(&mut self) {

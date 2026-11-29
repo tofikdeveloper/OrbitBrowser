@@ -1,0 +1,152 @@
+/* Orbit 0.28 — error pages, reading time, tab usage, verified repo.orbit,
+   Orbit Wrapped, masked e-mails and Spotify in the sidebar. */
+
+/* ---------- error pages ---------- */
+#error-page{display:flex;flex-direction:column;align-items:center;text-align:center;padding:84px 32px 40px;box-sizing:border-box;overflow:auto}
+#error-page[hidden]{display:none}
+#error-page .error-symbol{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:0;margin-bottom:20px}
+#error-page .error-symbol svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#error-page h1{margin:0 0 8px;font-size:23px;font-weight:650;color:var(--strong,var(--text));letter-spacing:-.2px;max-width:620px}
+#error-page #error-message{margin:0 0 14px;max-width:560px;color:var(--muted);font-size:14.5px;line-height:1.5}
+#error-tips29{margin:0 0 22px;padding:12px 18px 12px 34px;max-width:520px;text-align:left;border-radius:12px;background:var(--surface-soft,rgba(127,127,127,.08));border:1px solid var(--line);color:var(--text);font-size:13.5px;line-height:1.55}
+#error-tips29 li+li{margin-top:2px}
+.error-actions29{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.e29-extra{display:contents}
+#error-page .error-actions29 button{margin:0;padding:10px 18px;border-radius:10px;font-size:13.5px;font-weight:600;border:1px solid transparent;cursor:pointer}
+#error-page .error-actions29 #retry,#error-page .e29-primary{background:var(--accent);color:#fff}
+#error-page #error-home,#error-page .e29-secondary{background:var(--surface-soft,rgba(127,127,127,.1));color:var(--text);border-color:var(--line)}
+#error-page .e29-link{background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:10px 8px}
+#error-page [hidden]{display:none!important}
+#error-more29{margin-top:16px;max-width:540px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface-soft,rgba(127,127,127,.06));text-align:left}
+#error-more29 p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.5}
+#error-page .e29-danger-link{background:none!important;border:0!important;padding:0!important;color:#c8323f!important;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#error-code29{margin:18px 0 0;font:500 11.5px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--muted);opacity:.75;letter-spacing:.02em}
+#error-code29:empty{display:none}
+/* danger pages: a calm red, not an alarm */
+#error-page.e29-danger .error-symbol{background:rgba(214,58,74,.12);color:#d23a4a}
+#error-page.e29-danger .e29-primary{background:#c8323f}
+#error-page.e29-danger{background:linear-gradient(180deg,rgba(214,58,74,.06),transparent 320px)}
+html[data-theme=dark] #error-page .e29-danger-link{color:#ff7d88!important}
+#error-page.runner28-on #error-tips29,#error-page.runner28-on .error-actions29,#error-page.runner28-on #error-code29,#error-page.runner28-on #error-message{display:none}
+#error-page.e29-danger>.runner28-play{display:none!important}
+
+/* ---------- reading time ---------- */
+.read29{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;margin-right:2px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none;cursor:default;user-select:none}
+.read29[hidden]{display:none}
+.read29 svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.read29.done{opacity:.6}
+#address-status.verified29{color:#1d9bf0}
+#address-status.verified29 svg{fill:rgba(29,155,240,.14)}
+
+/* ---------- tab usage in the tab preview ---------- */
+.res29{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 2px 0;font-size:12px;color:var(--muted)}
+.res29-item{display:inline-flex;align-items:center;gap:5px}
+.res29-item svg{width:14px;height:14px;color:var(--accent)}
+.res29-item b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.res29-item.warn svg,.res29-item.warn b{color:#d2583a}
+.res29-shared,.res29-wait{font-style:normal;font-size:11.5px;color:var(--muted)}
+
+/* ---------- verified repo.orbit ---------- */
+.v29{display:flex;gap:10px;align-items:flex-start;margin:2px 0 12px;padding:11px 12px;border-radius:12px;background:rgba(29,155,240,.09);border:1px solid rgba(29,155,240,.28)}
+.v29-mark{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1d9bf0;color:#fff}
+.v29-mark svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9}
+.v29-text{display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.45;color:var(--text)}
+.v29-text b{font-size:13px;color:#1688d6}
+html[data-theme=dark] .v29-text b{color:#5cb8ff}
+.v29-lock{color:#1d9bf0!important}
+
+/* ---------- Orbit Wrapped ---------- */
+#page-wrapped{max-width:1040px}
+.w29-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.w29-titles h1{margin:2px 0 4px}
+.w29-range{margin:0;color:var(--muted);font-size:13.5px}
+.w29-ctrl{display:flex;align-items:center;gap:6px}
+.w29-seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line)}
+.w29-seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:7px 14px;border-radius:8px;cursor:pointer}
+.w29-seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.w29-nav svg{transform:rotate(180deg)}
+.w29-next svg{transform:none}
+.w29-nav:disabled{opacity:.35;pointer-events:none}
+.w29-hero{position:relative;overflow:hidden;padding:26px 28px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:14px}
+.w29-hero::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--accent);opacity:.08}
+.w29-hero small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.w29-hero strong{display:block;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-1px;margin:6px 0 8px;color:var(--strong,var(--text));font-variant-numeric:tabular-nums}
+.w29-hero p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.w29-change{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;background:var(--surface-soft);color:var(--muted)}
+.w29-change.up{color:#c2621d;background:rgba(232,140,48,.12)}
+.w29-change.down{color:#178a55;background:rgba(31,179,107,.12)}
+.w29-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.w29-stat{padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.w29-stat small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.w29-stat b{display:block;font-size:26px;font-weight:700;margin:6px 0 2px;color:var(--strong,var(--text));font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.w29-stat span{font-size:12px;color:var(--muted)}
+.w29-stat.shield b{color:var(--accent)}
+.w29-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.w29-card{padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.w29-card h2{margin:0 0 12px;font-size:14px;font-weight:650}
+.w29-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.w29-top li{position:relative;display:grid;grid-template-columns:18px 18px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;padding-bottom:6px}
+.w29-rank{color:var(--muted);font-size:12px;font-weight:650}
+.w29-fav{width:16px;height:16px;border-radius:4px;background:var(--surface-soft);background-size:cover}
+.w29-host{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.w29-val{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
+.w29-bar{position:absolute;left:44px;right:0;bottom:0;height:3px;border-radius:3px;background:var(--accent);opacity:.75;max-width:calc(100% - 44px)}
+.w29-none{color:var(--muted);font-size:13px}
+.w29-days{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:4px}
+.w29-days.month{gap:2px}
+.w29-day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}
+.w29-day i{display:block;width:100%;max-width:34px;border-radius:5px 5px 2px 2px;background:var(--accent);opacity:.35}
+.w29-day.best i{opacity:1}
+.w29-day small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.w29-days.month .w29-day small{font-size:9px}
+.w29-note{margin:10px 0 0;color:var(--muted);font-size:12.5px}
+.w29-persona{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.w29-emoji{font-size:30px;line-height:1}
+.w29-persona b{display:block;font-size:15px}
+.w29-persona span{font-size:12.5px;color:var(--muted)}
+.w29-hours{display:flex;align-items:flex-end;gap:2px;height:60px}
+.w29-hours i{flex:1;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.3}
+.w29-hours i.best{opacity:1}
+.w29-hours-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;white-space:pre}
+.w29-facts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.w29-ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.w29-ach span{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--text)}
+.w29-empty{padding:40px 28px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);text-align:center}
+.w29-empty b{font-size:16px}
+.w29-empty p{color:var(--muted);max-width:460px;margin:8px auto 0;font-size:13.5px;line-height:1.5}
+.w29-local{color:var(--muted);font-size:12px;margin:6px 2px 30px}
+@media (max-width:860px){.w29-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w29-cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- masked e-mails ---------- */
+#page-emails{max-width:860px}
+.e29-card{margin-bottom:14px;padding:18px 20px!important}
+.e29-card h2{margin:0 0 6px;font-size:15px}
+.e29-card>p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+.e29-form{display:flex;gap:8px}
+.e29-form input{flex:1;min-width:0}
+.e29-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.e29-inbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--surface-soft)}
+.e29-line{display:flex;align-items:center;gap:8px;font-size:13px;min-height:30px}
+.e29-line svg{width:16px;height:16px;color:var(--accent);flex:none}
+.e29-line b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e29-line>span:not(.e29-kind){color:var(--muted);font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e29-line .text-button{margin-left:auto;font-size:12px}
+.e29-list .e29-line{border-bottom:1px solid var(--line);padding:4px 0}
+.e29-list .e29-line:last-child{border-bottom:0}
+.e29-kind{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.e29-kind.temp{background:rgba(232,140,48,.13);color:#c2621d}
+.e29-msg{margin-top:6px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+.e29-msg-head{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:8px 10px;cursor:pointer;font-size:13px}
+.e29-msg-head span{font-size:11.5px;color:var(--muted)}
+.e29-msg-head:focus-visible{outline:2px solid var(--accent);border-radius:9px}
+.e29-text{margin:0;padding:10px 12px;border-top:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 "Segoe UI",system-ui,sans-serif;max-height:360px;overflow:auto}
+.e29-none{color:var(--muted);font-size:13px;margin:6px 0 0}
+.e29-error{color:#c8323f;font-size:13px}
+
+/* ---------- settings ---------- */
+.hw29-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px!important;color:var(--accent)!important;font-weight:600}
+.hw29-note[hidden]{display:none}
+
+/* ---------- Spotify in the sidebar ---------- */
+.spotify .social-letter{color:#1db954;background:#1db95416}
+.service-mark.spotify{color:#1db954;background:#1db95413}

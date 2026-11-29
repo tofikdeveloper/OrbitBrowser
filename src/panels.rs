@@ -209,6 +209,7 @@ impl Engine {
                 panel_state
             );
             let _ = panel.view.evaluate_script(&script);
+            self.x29.route_pending = Some((route.to_string(), hash.clone(), script));
         } else {
             let p = self.proxy.clone();
             let paint = self.paint_script();

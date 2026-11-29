@@ -167,6 +167,7 @@ pub fn service_key(url: &str) -> String {
         ("teams.microsoft.com", "teams"),
         ("teams.live.com", "teams"),
         ("instagram.com", "instagram"),
+        ("spotify.com", "spotify"),
     ] {
         if host == needle || host.ends_with(&format!(".{needle}")) {
             return key.into();
@@ -183,6 +184,7 @@ fn service_size(key: &str) -> (f64, f64) {
         "whatsapp" => (760.0, 760.0),
         "messenger" => (700.0, 700.0),
         "telegram" => (440.0, 0.0),
+        "spotify" => (820.0, 800.0),
         _ => (420.0, 0.0),
     }
 }

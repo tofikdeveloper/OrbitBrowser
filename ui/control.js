@@ -31,7 +31,7 @@
     const signature = JSON.stringify([state.preferences.socialShortcuts, state.social.activeId, state.social.panels.map(p => p.id)]); if (signature === socialSignature) return; socialSignature = signature;
     $('#control-socials').replaceChildren(); $('#social-count').textContent = `${state.preferences.socialShortcuts.length} / 8 skrótów`;
     for (const service of state.preferences.socialShortcuts) {
-      const row = node('div', 'service-row'), mark = node('span', `service-mark ${service.icon}`, { messenger: 'M', discord: 'D', whatsapp: 'W', telegram: 'T' }[service.icon] || '↗');
+      const row = node('div', 'service-row'), mark = node('span', `service-mark ${service.icon}`, { messenger: 'M', discord: 'D', whatsapp: 'W', telegram: 'T', spotify: 'S' }[service.icon] || '↗');
       if (service.icon !== 'globe') mark.replaceChildren(icon(service.icon));
       const body = node('button', 'task-info'); body.append(node('span', 'task-title', service.name), node('span', 'task-host', host(service.url))); body.addEventListener('click', () => act('social-open', service.id));
       const cached = state.social.panels.some(p => p.id === service.id), active = state.social.activeId === service.id;
@@ -74,7 +74,7 @@
     event.preventDefault(); if (current.preferences.socialShortcuts.length >= 8) { $('#social-add-status').textContent = 'Możesz mieć maksymalnie osiem skrótów.'; return; }
     const name = $('#social-name').value.trim(), address = $('#social-url').value.trim(); let url;
     try { url = new URL(address); if (url.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error(); if (url.username || url.password) throw new Error(); } catch { $('#social-add-status').textContent = 'Podaj poprawny adres HTTPS bez danych logowania.'; return; }
-    const id = crypto.randomUUID(), iconName = url.hostname === 'discord.com' ? 'discord' : url.hostname === 'www.facebook.com' ? 'messenger' : url.hostname === 'web.whatsapp.com' ? 'whatsapp' : url.hostname === 'web.telegram.org' ? 'telegram' : 'globe';
+    const id = crypto.randomUUID(), iconName = url.hostname === 'discord.com' ? 'discord' : url.hostname === 'www.facebook.com' ? 'messenger' : url.hostname === 'web.whatsapp.com' ? 'whatsapp' : url.hostname === 'web.telegram.org' ? 'telegram' : url.hostname === 'open.spotify.com' ? 'spotify' : 'globe';
     const result = await act('preferences', { socialShortcuts: [...current.preferences.socialShortcuts, { id, name, url: url.href, icon: iconName }] });
     if (result?.preferences.socialShortcuts.some(s => s.id === id)) { $('#social-name').value = ''; $('#social-url').value = ''; $('#social-add-status').textContent = 'Dodano skrót. Znajdziesz go także na lewym pasku.'; }
     else $('#social-add-status').textContent = 'Nie udało się dodać tego adresu. Użyj publicznego adresu HTTPS.';

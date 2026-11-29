@@ -3,7 +3,7 @@
   const api = window.orbit, $ = selector => document.querySelector(selector);
   let current, signature;
   const act = (type, value) => api.action(type, value);
-  const letters = { messenger: 'M', discord: 'D', whatsapp: 'W', telegram: 'T', globe: '↗' };
+  const letters = { messenger: 'M', discord: 'D', whatsapp: 'W', telegram: 'T', spotify: 'S', globe: '↗' };
   function update(state) {
     current = state;
     const p = state.preferences, rail = (p.sidebarVisible ? (state.experience?.metrics.rail||56) : 0)+(p.tabsLayout==='vertical'?216:0);

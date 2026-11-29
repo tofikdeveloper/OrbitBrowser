@@ -23,6 +23,8 @@ pub const PAGES: &[(&str, &str)] = &[
     ("highlights", "Zakreślenia"),
     ("mixer", "Mikser dźwięku"),
     ("achievements", "Osiągnięcia"),
+    ("wrapped", "Orbit Wrapped"),
+    ("emails", "Maskowane e-maile"),
     ("peek", "Podgląd linku"),
     ("autofill-pick", "Wypełnij formularz"),
     ("autofill", "Adresy i autouzupełnianie"),
@@ -175,6 +177,9 @@ pub fn resolve(input: &str, engine: &str) -> Option<String> {
     if let Some(file) = file_url(s) {
         return Some(file);
     }
+    if let Some(repo) = crate::features29::repo_alias(s) {
+        return Some(repo);
+    }
     if lower.starts_with("http://") || lower.starts_with("https://") {
         let u = Url::parse(s).ok()?;
         return (web_url(s) && !native_internal(s)).then(|| u.to_string());
@@ -301,6 +306,10 @@ pub struct Preferences {
     pub theme: String,
     pub accent: String,
     pub animations: bool,
+    pub hardware_acceleration: bool,
+    pub link_previews: bool,
+    pub reading_time: bool,
+    pub masked_emails: bool,
     pub show_bookmarks: bool,
     pub search_engine: String,
     pub custom_search: String,
@@ -361,6 +370,7 @@ pub fn default_socials() -> Vec<SocialShortcut> {
         ("discord", "Discord", "https://discord.com/app"),
         ("whatsapp", "WhatsApp", "https://web.whatsapp.com/"),
         ("telegram", "Telegram", "https://web.telegram.org/k/"),
+        ("spotify", "Spotify", "https://open.spotify.com/"),
     ]
     .into_iter()
     .map(|(id, name, url)| SocialShortcut {
@@ -405,6 +415,10 @@ impl Default for Preferences {
             theme: "light".into(),
             accent: "blue".into(),
             animations: true,
+            hardware_acceleration: true,
+            link_previews: true,
+            reading_time: true,
+            masked_emails: true,
             show_bookmarks: true,
             search_engine: "duckduckgo".into(),
             custom_search: String::new(),
@@ -624,6 +638,10 @@ impl Preferences {
             "searchSuggest",
             "askDownload",
             "startupAnimation",
+            "hardwareAcceleration",
+            "linkPreviews",
+            "readingTime",
+            "maskedEmails",
         ] {
             if let Some(b) = patch[key].as_bool() {
                 match key {
@@ -638,6 +656,10 @@ impl Preferences {
                     "searchSuggest" => self.search_suggest = b,
                     "askDownload" => self.ask_download = b,
                     "startupAnimation" => self.startup_animation = b,
+                    "hardwareAcceleration" => self.hardware_acceleration = b,
+                    "linkPreviews" => self.link_previews = b,
+                    "readingTime" => self.reading_time = b,
+                    "maskedEmails" => self.masked_emails = b,
                     _ => self.cpu_limit_enabled = b,
                 }
             }
@@ -712,7 +734,7 @@ impl Preferences {
                 let icon = item["icon"]
                     .as_str()
                     .filter(|s| {
-                        ["messenger", "discord", "whatsapp", "telegram", "globe"].contains(s)
+                        ["messenger", "discord", "whatsapp", "telegram", "spotify", "globe"].contains(s)
                     })
                     .unwrap_or("globe");
                 valid.push(SocialShortcut {

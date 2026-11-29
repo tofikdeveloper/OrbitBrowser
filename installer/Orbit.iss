@@ -2,7 +2,7 @@
   #error Pass /DAppExe with the path to the release Orbit.exe
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.27.0"
+  #define AppVersion "0.28.0"
 #endif
 #ifdef OrbitTestBuild
   #ifndef OrbitTestId

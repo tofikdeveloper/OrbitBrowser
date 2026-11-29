@@ -64,6 +64,18 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 - **Privacy grade and achievements**  
   Every site gets a grade from A to F based on its trackers, third parties and fingerprinting. Local badges reward how you use Orbit, and Orbit Runner keeps you company when the internet is gone.
 
+- **Link previews and reading time**  
+  Hover a link to see its title, image and description. Articles show an estimated reading time in the address bar and a progress bar at the top.
+
+- **Masked emails and lookalike warnings**  
+  Sign up with a +alias of your address or a disposable inbox you can read in Orbit. Lookalike sites such as paypa1.com get a warning page, and errors, offline and certificate problems have Orbit's own pages.
+
+- **Orbit Wrapped**  
+  A weekly or monthly summary of your top sites, blocked ads and time saved, computed only on your device.
+
+- **Tab usage, Spotify and hardware acceleration**  
+  Hover a tab to see its memory and CPU use, keep Spotify in the sidebar, and turn hardware acceleration off when a shared video shows up black. Type repo.orbit to open the verified Orbit repository.
+
 - **Privacy First**  
   No telemetry. No data sent to advertisers. Your browsing stays yours.
 

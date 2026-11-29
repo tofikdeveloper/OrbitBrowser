@@ -350,6 +350,7 @@ impl Engine {
         );
         if kind == "tab-preview" {
             self.capture_tab(id, false);
+            self.tab_preview29();
         }
         self.open_app(&format!("orbit://{kind}"), false);
     }

@@ -426,6 +426,20 @@ impl Engine {
         }
     }
 
+    /// Highlights made between two times (for Orbit Wrapped).
+    pub(crate) fn x28_highlights_between(&self, from: u64, to: u64) -> usize {
+        self.x28.highlights.iter().filter(|h| h["at"].as_u64().is_some_and(|t| t >= from && t < to)).count()
+    }
+
+    /// Achievements unlocked between two times (for Orbit Wrapped).
+    pub(crate) fn x28_unlocked_between(&self, from: u64, to: u64) -> Vec<Value> {
+        let Some(map) = self.x28.ach["unlocked"].as_object() else { return vec![] };
+        ACHIEVEMENTS
+            .iter()
+            .filter_map(|(id, emoji, _)| map.get(*id).and_then(Value::as_u64).filter(|t| *t >= from && *t < to).map(|t| json!({"id": id, "emoji": emoji, "at": t})))
+            .collect()
+    }
+
     fn achievements_state28(&self) -> Value {
         let list: Vec<Value> = self
             .progress28()

@@ -189,6 +189,32 @@ pub fn install(
         }
     }
     if id > 0 && id < 1_000_000 {
+        // a bad certificate stops the page unless the user chose to continue
+        let cert_proxy = proxy.clone();
+        unsafe {
+            if let Ok(api) = core.cast::<ICoreWebView2_14>() {
+                let _ = api.add_ServerCertificateErrorDetected(
+                    &ServerCertificateErrorDetectedEventHandler::create(Box::new(move |_, args| {
+                        if let Some(args) = args {
+                            let mut raw = PWSTR::null();
+                            args.RequestUri(&mut raw)?;
+                            let uri = take_string(raw);
+                            let host = url::Url::parse(&uri).ok().and_then(|u| u.host_str().map(str::to_string)).unwrap_or_default();
+                            if !host.is_empty() && crate::features29::host_allowed(&host) {
+                                args.SetAction(COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION_ALWAYS_ALLOW)?;
+                            } else {
+                                let mut status = COREWEBVIEW2_WEB_ERROR_STATUS::default();
+                                let _ = args.ErrorStatus(&mut status);
+                                let _ = cert_proxy.send_event(Event::Feature20("certfail29".into(), json!({"id": id, "status": status.0, "url": uri})));
+                                args.SetAction(COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION_CANCEL)?;
+                            }
+                        }
+                        Ok(())
+                    })),
+                    &mut 0,
+                );
+            }
+        }
         let context_proxy = proxy.clone();
         unsafe {
             if let Ok(api) = core.cast::<ICoreWebView2_11>() {
@@ -389,6 +415,9 @@ pub fn install(
                     if error != COREWEBVIEW2_WEB_ERROR_STATUS_OPERATION_CANCELED
                         && (!is_download || good.as_bool())
                     {
+                        if !good.as_bool() {
+                            let _ = p.send_event(Event::Feature20("navfail29".into(), json!({"id": id, "status": error.0, "url": source(&core)})));
+                        }
                         let _ = p.send_event(Event::Completed(id, source(&core), good.as_bool()));
                     }
                 }

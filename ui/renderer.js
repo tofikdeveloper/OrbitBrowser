@@ -71,7 +71,7 @@ function update(state) {
   window.renderTabGroups?.(state);
   if (previousId !== state.activeId) tabList.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const omniboxSwitch = previousId === state.activeId && previousURL === tab.url && document.activeElement === $('#address') && [previousPanel, state.appPanel?.route].includes('omnibox');
-  if (!omniboxSwitch && (previousId !== state.activeId || previousURL !== tab.url || previousPanel !== state.appPanel?.route)) $('#address').value = /^orbit:\/\/newtab\/?$/.test(tab.url) ? '' : tab.url;
+  if (!omniboxSwitch && (previousId !== state.activeId || previousURL !== tab.url || previousPanel !== state.appPanel?.route)) $('#address').value = /^orbit:\/\/newtab\/?$/.test(tab.url) ? '' : (state.x29?.shown || tab.url);
   previousPanel=state.appPanel?.route;
   $('#engine-name').textContent=({duckduckgo:'DuckDuckGo',google:'Google',bing:'Bing',brave:'Brave',ecosia:'Ecosia',startpage:'Startpage',yandex:'Yandex'}[state.preferences.searchEngine]||(state.preferences.searchEngine==='custom'?(window.OrbitI18n?.t('Własna wyszukiwarka')||'Własna wyszukiwarka'):'DuckDuckGo'));
   previousId = state.activeId;
@@ -84,13 +84,13 @@ function update(state) {
   $('#reload').title = tab.loading ? 'Zatrzymaj ładowanie' : 'Odśwież (Ctrl+R)';
   $('#start-page').hidden = tab.url !== 'orbit://newtab' || Boolean(state.appPanel && state.appPanel.ready && !state.appPanel.drawer && !['capture-select','capture-toast','split-picker','group-edit','translate','profile-menu','bookmark-edit','protection','menu','extension-menu','extension-popup','appearance','extension-heading','tab-preview','tab-context','group-list','omnibox','qr','site-info','tab-search','devkit','address-menu','peek','autofill-pick','bookmark-folder','bookmark-menu','nav-history','permission23','prompt25'].includes(state.appPanel.route)) || !state.ready;
   $('#error-page').hidden = !tab.error;
-  $('#error-message').textContent = tab.error || '';
+  if (window.__orbitError29) window.__orbitError29(tab, state); else $('#error-message').textContent = tab.error || '';
   document.body.classList.toggle('loading', tab.loading);
   const saved = state.bookmarked ?? state.bookmarks.some(item => item.url === tab.url);
   $('#bookmark').classList.toggle('bookmarked', saved);
   $('#bookmark').setAttribute('aria-label', saved ? 'Usuń zakładkę' : 'Dodaj zakładkę');
-  $('#status-icon').setAttribute('href', tab.url.startsWith('orbit:') ? '#i-orbit' : !tab.url ? '#i-search' : tab.url.startsWith('https:') ? '#i-lock' : '#i-globe');
-  $('#address-status').title = tab.url.startsWith('orbit:') ? 'Wewnętrzna strona Orbit' : !tab.url ? 'Nowa karta' : tab.url.startsWith('https:') ? 'Połączenie HTTPS' : 'Połączenie HTTP';
+  $('#status-icon').setAttribute('href', state.x29?.verified ? '#i-verified' : tab.url.startsWith('orbit:') ? '#i-orbit' : !tab.url ? '#i-search' : tab.url.startsWith('https:') ? '#i-lock' : '#i-globe');
+  $('#address-status').title = state.x29?.verified ? (window.OrbitI18n?.t('Zweryfikowana strona Orbit') || 'Zweryfikowana strona Orbit') : tab.url.startsWith('orbit:') ? 'Wewnętrzna strona Orbit' : !tab.url ? 'Nowa karta' : tab.url.startsWith('https:') ? 'Połączenie HTTPS' : 'Połączenie HTTP';
   const bookmarks = $('#bookmarks');
   if (bookmarks.dataset.value !== JSON.stringify(state.bookmarks)) {
     bookmarks.dataset.value = JSON.stringify(state.bookmarks);
@@ -108,7 +108,7 @@ function update(state) {
 
 $('#address-form').addEventListener('submit', event => { event.preventDefault(); act('navigate', $('#address').value); $('#address').blur(); });
 $('#search-form').addEventListener('submit', event => { event.preventDefault(); act('navigate', $('#search').value); });
-$('#address').addEventListener('keydown', event => { if (event.key === 'Escape') { $('#address').value = currentState?.tabs.find(tab => tab.id === currentState.activeId)?.url || ''; $('#address').blur(); } });
+$('#address').addEventListener('keydown', event => { if (event.key === 'Escape') { $('#address').value = currentState?.x29?.shown || currentState?.tabs.find(tab => tab.id === currentState.activeId)?.url || ''; $('#address').blur(); } });
 $('#address').addEventListener('focus', () => $('#address').select());
 for (const type of ['back', 'forward', 'reload', 'home', 'bookmark', 'menu', 'new-tab']) $(`#${type}`).addEventListener('click', () => act(type));
 $('#retry').addEventListener('click', () => act('navigate', currentState.tabs.find(tab => tab.id === currentState.activeId).url));
