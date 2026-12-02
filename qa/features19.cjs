@@ -46,7 +46,7 @@ const server = http.createServer((q, r) => {
     await wait(async () => (await state()).ready, 'ready');
     for (const p of pages()) p.on('pageerror', e => errors.push(e.message));
     browser.contexts()[0].on('page', p => p.on('pageerror', e => errors.push(e.message)));
-    await act('preferences', { uiLanguage: 'pl' });
+    await act('preferences', { uiLanguage: 'pl', nativeFrame: false }); // this suite checks the web popups
 
     // 1. tab search
     const page = await open(base + '/article');

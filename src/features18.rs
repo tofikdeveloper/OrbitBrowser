@@ -328,10 +328,12 @@ impl Engine {
     }
 
     pub(crate) fn route_is(&self, route: &str) -> bool {
-        self.app_panel.as_ref().is_some_and(|p| p.route == route)
+        self.app_panel.as_ref().is_some_and(|p| p.route == route) || crate::page30::route_open() == Some(route)
     }
 
     pub(crate) fn push_panel_state(&self) {
+        self.cards_sync30();
+        self.sync_page30();
         if let Some(panel) = &self.app_panel {
             let script = format!("window.__orbitEvent?.('state',{});", self.panel_state(&panel.route));
             Self::eval_safe(&panel.view, &script);
@@ -489,7 +491,7 @@ impl Engine {
             .collect();
     }
 
-    fn site_info(&mut self) {
+    pub(crate) fn site_info(&mut self) {
         let Some(url) = self.active_web_view().map(|(_, u)| u) else {
             self.x18.site = Value::Null;
             return;
@@ -619,7 +621,7 @@ impl Engine {
                 } else if self.route_is("omnibox") {
                     self.layout();
                     self.push_panel_state();
-                } else if self.app_panel.as_ref().is_none_or(|p| popup_route(&p.route)) {
+                } else if !self.native_omni30() && self.app_panel.as_ref().is_none_or(|p| popup_route(&p.route)) {
                     self.open_app("orbit://omnibox", false);
                 }
             }
@@ -636,6 +638,7 @@ impl Engine {
                         .map(|i| if i["kind"] == "search" { i["title"].clone() } else { i["url"].clone() })
                         .unwrap_or(json!(self.x18.omnibox_query));
                     Self::eval_safe(&self.chrome, &format!("window.__orbitOmniboxPreview?.({item});"));
+                    crate::frame30::preview(item.as_str().unwrap_or_default());
                 }
             }
             "omnibox-pick" => {
@@ -690,6 +693,16 @@ impl Engine {
             }
             "session-dismiss" => {
                 self.x18.session_offer = None;
+            }
+            "qr" if self.menus30() => {
+                if !self.qr30(value) {
+                    self.notice("Ta funkcja działa na otwartych stronach WWW.");
+                }
+            }
+            "site-info" if self.menus30() => {
+                if !self.site_info30(value) {
+                    self.notice("Ta funkcja działa na otwartych stronach WWW.");
+                }
             }
             "qr" => {
                 if self.route_is("qr") {

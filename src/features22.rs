@@ -384,6 +384,28 @@ impl Engine {
         json!({"menu":menu,"ctx":self.x22.ctx,"barShown":self.store.preferences.show_bookmarks})
     }
 
+    /// The native drop-down of a bookmarks bar folder (or the » overflow).
+    /// `inside` is a folder opened from the menu itself: it replaces the menu.
+    fn bookmark_menu30(&mut self, inside: bool) {
+        let Some(m) = self.x22.menu.clone() else { return };
+        let overflow = m["overflow"].as_u64();
+        let path = m["path"].as_str().unwrap_or("").to_string();
+        let items = match overflow {
+            Some(from) => bar_entries(&self.store.bookmarks).into_iter().skip(from as usize).collect(),
+            None => folder_entries(&self.store.bookmarks, &path),
+        };
+        let lang = self.store.preferences.ui_language.clone();
+        let items = crate::menu30::bookmark_folder_items(&lang, &path, &items, overflow.is_some());
+        if inside {
+            crate::menu30::close();
+            crate::menu30::forget_closed();
+        }
+        let k = self.css23();
+        let [ax, ay, _, ah] = self.x22.menu_anchor;
+        let (x, y) = self.screen30(ax / k, (ay + ah) / k + 2.0);
+        self.menu_at30("bmfolder", items, x, y, 300.0);
+    }
+
     pub fn bar22(&self) -> Value {
         if self.incognito || self.extra.streamer {
             return json!([]);
@@ -501,6 +523,10 @@ impl Engine {
     }
 
     pub fn layout_omni22(&self) {
+        if self.x22.omni_shown && self.native_omni30() {
+            self.omni30(&self.x18.omnibox, self.x18.omnibox_selected, self.x18.anchor);
+            return;
+        }
         let (Some(view), true) = (&self.x22.omni, self.x22.omni_shown) else { return };
         let logical = self.window.inner_size().to_logical::<f64>(self.window.scale_factor());
         if let Some((x, y, w, h)) = self.layout18("omnibox", logical.width, logical.height) {
@@ -518,7 +544,16 @@ impl Engine {
         }
     }
 
+    /// Whether the address bar suggestions are open (as a panel, overlay or native list).
+    pub(crate) fn omni_open22(&self) -> bool {
+        self.x22.omni_shown || self.route_is("omnibox")
+    }
+
     pub(crate) fn push_omni22(&self) {
+        if self.x22.omni_shown && self.native_omni30() {
+            self.omni30(&self.x18.omnibox, self.x18.omnibox_selected, self.x18.anchor);
+            return;
+        }
         if let (Some(view), true) = (&self.x22.omni, self.x22.omni_shown) {
             let script = format!("window.__orbitEvent?.('state',{});", self.panel_state("omnibox"));
             let _ = view.evaluate_script(&script);
@@ -526,10 +561,15 @@ impl Engine {
     }
 
     fn hide_omni22(&mut self) {
+        crate::suggest30::hide();
         if self.x22.omni_shown {
             self.x22.omni_shown = false;
             if let Some(view) = &self.x22.omni {
                 let _ = view.set_visible(false);
+            }
+            // the native address bar reads omni30 to route arrows and Enter
+            if self.native_omni30() {
+                self.frame_state30(&self.shell_state());
             }
         }
     }
@@ -547,7 +587,18 @@ impl Engine {
             }
             return;
         }
-        if self.route_is("omnibox") {
+        if self.native_omni30() {
+            if self.route_is("omnibox") {
+                self.close_app();
+            }
+            let opened = !self.x22.omni_shown;
+            self.x22.omni_shown = true;
+            self.push_omni22();
+            if opened {
+                // the native address bar reads omni30 to route arrows and Enter
+                self.frame_state30(&self.shell_state());
+            }
+        } else if self.route_is("omnibox") {
             self.layout();
             self.push_panel_state();
         } else if self.full_panel22() {
@@ -666,7 +717,7 @@ impl Engine {
     }
 
     pub fn tick22(&mut self) {
-        if self.x22.omni_shown && (!self.full_panel22() || self.x18.omnibox.is_empty()) {
+        if self.x22.omni_shown && ((!self.full_panel22() && !self.native_omni30()) || self.x18.omnibox.is_empty()) {
             self.hide_omni22();
         }
     }
@@ -740,6 +791,7 @@ impl Engine {
                             .map(|i| if i["kind"] == "search" { i["title"].clone() } else { i["url"].clone() })
                             .unwrap_or(json!(self.x18.omnibox_query));
                         Self::eval_safe(&self.chrome, &format!("window.__orbitOmniboxPreview?.({item});"));
+                        crate::frame30::preview(item.as_str().unwrap_or_default());
                     }
                     self.push_omni22();
                 }
@@ -782,6 +834,10 @@ impl Engine {
                 } else {
                     json!({"path":value["path"].as_str().unwrap_or("").chars().take(400).collect::<String>()})
                 });
+                if crate::bar30::active() {
+                    self.bookmark_menu30(value.get("rect").is_none());
+                    return true;
+                }
                 if self.route_is("bookmark-folder") {
                     self.layout();
                     self.push_panel_state();
@@ -812,6 +868,13 @@ impl Engine {
                 let page = self.active_tab().map(|t| t.url.clone()).unwrap_or_default();
                 ctx["canAdd"] = json!(web_url(&page) && !native_internal(&page) && !self.store.bookmarks.iter().any(|b| b["url"] == page));
                 self.x22.ctx = Some(ctx);
+                if crate::bar30::active() {
+                    let lang = self.store.preferences.ui_language.clone();
+                    let items = crate::menu30::bookmark_ctx_items(&lang, self.x22.ctx.as_ref().unwrap_or(&Value::Null), self.store.preferences.show_bookmarks);
+                    let (x, y) = self.screen30(at[0].as_f64().unwrap_or(0.0), at[1].as_f64().unwrap_or(0.0));
+                    self.menu_at30("bmctx", items, x, y, 280.0);
+                    return true;
+                }
                 self.open_app("orbit://bookmark-menu", false);
             }
             "bm22-open" => {
@@ -846,7 +909,9 @@ impl Engine {
                 let Some(b) = self.store.bookmarks.iter().find(|b| b["url"] == url).cloned() else { return true };
                 self.close_app();
                 self.bookmark_editor = Some(json!({"session":uuid::Uuid::new_v4().to_string(),"url":b["url"],"title":b["title"],"folder":b["folder"].as_str().filter(|f| !f.is_empty()).unwrap_or(BAR_FOLDER),"existing":true}));
-                self.open_app("orbit://bookmark-edit", false);
+                if !self.bookmark_editor30() {
+                    self.open_app("orbit://bookmark-edit", false);
+                }
             }
             "bm22-delete" => {
                 self.store.bookmarks.retain(|b| b["url"] != *value);

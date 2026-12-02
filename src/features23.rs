@@ -621,7 +621,7 @@ impl Engine {
             self.broadcast();
             return;
         }
-        if self.app_panel.as_ref().is_some_and(|p| p.ready && !popup_route(&p.route)) {
+        if self.app_panel.as_ref().is_some_and(|p| p.ready && !popup_route(&p.route)) || crate::page30::full_page_open() {
             return; // a full page (settings…) is open: ask when it closes
         }
         self.x23.perm_shown = Some(req);
@@ -778,7 +778,12 @@ impl Engine {
                     .map(|e| json!({"id":e["id"],"url":e["url"],"title":e["title"].as_str().filter(|t| !t.is_empty()).unwrap_or(e["url"].as_str().unwrap_or(""))}))
                     .collect();
                 self.x23.nav = Some(json!({"dir":value["dir"],"items":items}));
-                self.open_app("orbit://nav-history", false);
+                if self.menus30() && crate::frame30::active() {
+                    let nav = self.x23.nav.clone().unwrap_or_default();
+                    self.nav_menu30(&nav);
+                } else {
+                    self.open_app("orbit://nav-history", false);
+                }
             }
             _ => {}
         }
@@ -799,7 +804,7 @@ impl Engine {
                     self.answer23(req, COREWEBVIEW2_PERMISSION_STATE_DEFAULT);
                 }
             }
-        } else if self.x23.perms.iter().any(|p| p["tab"].as_u64() == Some(self.active)) && self.app_panel.is_none() {
+        } else if self.x23.perms.iter().any(|p| p["tab"].as_u64() == Some(self.active)) && self.app_panel.is_none() && crate::page30::route_open().is_none() && !crate::page30::full_page_open() {
             self.show_permission23();
         }
         native::ASK_DOWNLOAD.store(self.store.preferences.ask_download, std::sync::atomic::Ordering::Relaxed);
@@ -965,6 +970,9 @@ impl Engine {
                 }
             }
             "nav23" => {
+                if self.menus30() {
+                    self.nav_anchor30(value);
+                }
                 if let Some(r) = value["rect"].as_array() {
                     let k = self.css23();
                     let n = |i: usize| r.get(i).and_then(Value::as_f64).unwrap_or(0.0).clamp(0.0, 10_000.0) * k;

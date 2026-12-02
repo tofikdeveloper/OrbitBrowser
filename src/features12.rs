@@ -85,6 +85,10 @@ impl Engine {
             return true;
         }
         match action {
+            "profile-menu" if self.menus30() && crate::frame30::active() => {
+                self.profiles.refresh();
+                self.profile_menu30(value);
+            }
             "profile-menu" => {
                 self.profiles.refresh();
                 if self

@@ -17,6 +17,7 @@ async function shot(name, target) { await (target || panel()).screenshot({ path:
 (async () => {
   try {
     await fs.mkdir(profile, { recursive: true }); await fs.mkdir(shots, { recursive: true });
+    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ nativeFrame: false }));
     execFileSync('python', [path.join(__dirname, 'fixture20.py'), importRoot]);
     await new Promise(r => server.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${server.address().port}`;
     app = spawn(path.join(project, 'target/release/Orbit.exe'), [], { cwd: profile, env: { ...process.env, ORBIT_TEST_DATA: profile, ORBIT_TEST_IMPORT_ROOT: importRoot, ORBIT_TEST_FOCUS: '1', WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9598 --remote-debugging-address=127.0.0.1' }, stdio: 'ignore' });

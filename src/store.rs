@@ -1,5 +1,5 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use p256::ecdsa::{Signature, VerifyingKey, signature::Verifier};
+use p256::ecdsa::{Signature, VerifyingKey, signature::hazmat::PrehashVerifier};
 use prost::Message;
 use rsa::{RsaPublicKey, pkcs8::DecodePublicKey};
 use sha2::{Digest, Sha256};
@@ -86,11 +86,13 @@ fn verify<'a>(bytes: &'a [u8], expected: &str) -> Result<(&'a [u8], Vec<u8>)> {
         return Err("Identyfikator paczki nie odpowiada wybranemu rozszerzeniu.".into());
     }
     let archive = &bytes[12 + length..];
-    let mut message = Vec::with_capacity(20 + header.signed.len() + archive.len());
-    message.extend_from_slice(b"CRX3 SignedData\0");
-    message.extend_from_slice(&(header.signed.len() as u32).to_le_bytes());
-    message.extend_from_slice(&header.signed);
-    message.extend_from_slice(archive);
+    // Hash the signed data in place instead of copying the whole archive again.
+    let digest = Sha256::new()
+        .chain_update(b"CRX3 SignedData\0")
+        .chain_update((header.signed.len() as u32).to_le_bytes())
+        .chain_update(&header.signed)
+        .chain_update(archive)
+        .finalize();
     for proof in &header.rsa {
         if key_id(&proof.key) != expected {
             continue;
@@ -98,7 +100,7 @@ fn verify<'a>(bytes: &'a [u8], expected: &str) -> Result<(&'a [u8], Vec<u8>)> {
         if let Ok(key) = RsaPublicKey::from_public_key_der(&proof.key) {
             if let Ok(signature) = rsa::pkcs1v15::Signature::try_from(proof.signature.as_slice()) {
                 if rsa::pkcs1v15::VerifyingKey::<Sha256>::new(key)
-                    .verify(&message, &signature)
+                    .verify_prehash(&digest, &signature)
                     .is_ok()
                 {
                     return Ok((archive, proof.key.clone()));
@@ -114,7 +116,7 @@ fn verify<'a>(bytes: &'a [u8], expected: &str) -> Result<(&'a [u8], Vec<u8>)> {
             VerifyingKey::from_public_key_der(&proof.key),
             Signature::from_der(&proof.signature),
         ) {
-            if key.verify(&message, &signature).is_ok() {
+            if key.verify_prehash(&digest, &signature).is_ok() {
                 return Ok((archive, proof.key.clone()));
             }
         }
@@ -165,6 +167,8 @@ fn unpack(archive: &[u8], key: &[u8], dir: &Path) -> Result<()> {
         }
     }
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    // Sizes in the archive can lie: count what is really written.
+    let mut left: u64 = 1024 * 1048576;
     for i in 0..zip.len() {
         let mut file = zip.by_index(i).map_err(|e| e.to_string())?;
         if file.name().split('/').next() == Some("_metadata") {
@@ -182,11 +186,13 @@ fn unpack(archive: &[u8], key: &[u8], dir: &Path) -> Result<()> {
                 .create_new(true)
                 .open(dest)
                 .map_err(|e| e.to_string())?;
-            let size = std::io::copy(&mut file.by_ref().take(512 * 1048576 + 1), &mut out)
+            let cap = left.min(512 * 1048576);
+            let size = std::io::copy(&mut file.by_ref().take(cap + 1), &mut out)
                 .map_err(|e| e.to_string())?;
-            if size > 512 * 1048576 {
-                return Err("Pojedynczy plik rozszerzenia przekracza 512 MiB.".into());
+            if size > cap {
+                return Err("Rozszerzenie jest za duże po rozpakowaniu.".into());
             }
+            left -= size;
         }
     }
     let manifest = dir.join("manifest.json");
@@ -232,7 +238,7 @@ pub fn download(input: &str, root: &Path, version: &str) -> Result<PathBuf> {
     let bytes = response
         .body_mut()
         .with_config()
-        .limit(512 * 1048576)
+        .limit(256 * 1048576)
         .read_to_vec()
         .map_err(|e| format!("Pobieranie paczki nie powiodło się: {e}"))?;
     let (archive, key) = verify(&bytes, &id)?;

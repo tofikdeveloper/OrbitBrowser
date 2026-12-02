@@ -31,6 +31,7 @@ const shot = name => { if (!process.env.SHOTS24) return; try { execFileSync('pow
     await wait(async () => { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9666'); return true; } catch { return false; } }, 'cdp', 45000);
     shell = await wait(() => pages().find(p => p.url().startsWith('https://orbit.shell/index.html')), 'shell');
     await wait(async () => (await state()).ready, 'ready');
+    await act('preferences', { nativeFrame: false }); // this suite measures the web toolbar and its overlays
 
     // start-up animation: a separate transparent window that goes away by itself
     const first = (await state()).x24;

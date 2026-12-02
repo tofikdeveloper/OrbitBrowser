@@ -63,6 +63,11 @@ pub fn attributes(
     }
     attributes
 }
+fn remove_private(root: &std::path::Path, dir: &std::path::Path) {
+    if dir.parent() == Some(root) && dir.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("OrbitPrivate-")) {
+        let _ = std::fs::remove_dir_all(dir);
+    }
+}
 pub fn cleanup(dir: &std::path::Path) -> bool {
     // Only this application's UUID-named direct children of the temporary directory.
     let Some(name) = dir.file_name().and_then(|s| s.to_str()) else {
@@ -94,6 +99,48 @@ pub fn cleanup(dir: &std::path::Path) -> bool {
         std::thread::sleep(Duration::from_millis(100));
     }
     false
+}
+/// Kept open (and not shared) for the whole private session: while it is held,
+/// the folder belongs to a running window and is never swept.
+pub fn hold(dir: &std::path::Path) -> Option<std::fs::File> {
+    use std::os::windows::fs::OpenOptionsExt;
+    std::fs::create_dir_all(dir).ok()?;
+    std::fs::OpenOptions::new().write(true).create(true).truncate(false).share_mode(0).open(dir.join("orbit-private.lock")).ok()
+}
+/// Removes private-session folders left behind by a window that crashed or was killed.
+pub fn sweep(current: Option<&std::path::Path>) {
+    sweep_in(&std::env::temp_dir(), current);
+}
+fn sweep_in(root: &std::path::Path, current: Option<&std::path::Path>) {
+    use std::os::windows::fs::OpenOptionsExt;
+    let Ok(entries) = std::fs::read_dir(root) else { return };
+    for entry in entries.flatten().take(500) {
+        let dir = entry.path();
+        if Some(dir.as_path()) == current || !entry.file_type().is_ok_and(|t| t.is_dir()) {
+            continue;
+        }
+        let Some(name) = dir.file_name().and_then(|n| n.to_str()) else { continue };
+        if name.strip_prefix("OrbitPrivate-").and_then(|s| uuid::Uuid::parse_str(s).ok()).is_none() {
+            continue;
+        }
+        let lock = dir.join("orbit-private.lock");
+        let stale = if lock.exists() {
+            // a running window holds it open; opening it means nobody does
+            std::fs::OpenOptions::new().write(true).share_mode(0).open(&lock).is_ok()
+        } else {
+            // folders from versions without the lock: only clearly old ones
+            entry.metadata().and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_some_and(|age| age > Duration::from_secs(12 * 3600))
+        };
+        if !stale {
+            continue;
+        }
+        // Windows refuses to rename a folder while a file inside is open, so a
+        // folder still in use is never half-deleted.
+        let moved = root.join(format!("OrbitPrivate-{}", uuid::Uuid::new_v4()));
+        if std::fs::rename(&dir, &moved).is_ok() {
+            remove_private(root, &moved);
+        }
+    }
 }
 impl Engine {
     pub fn open_private(&mut self, url: Option<&str>) {
@@ -225,6 +272,22 @@ mod tests {
         assert!(store.preferences.social_shortcuts.is_empty());
         assert_eq!(store.preferences.theme, "dark");
         assert!(store.bookmarks.is_empty());
+    }
+    #[test]
+    fn sweep_keeps_held_sessions_and_removes_orphans() {
+        let root = std::env::temp_dir().join(format!("orbit-sweep-test-{}", uuid::Uuid::new_v4()));
+        let held = root.join(format!("OrbitPrivate-{}", uuid::Uuid::new_v4()));
+        let orphan = root.join(format!("OrbitPrivate-{}", uuid::Uuid::new_v4()));
+        let lock = hold(&held).unwrap();
+        drop(hold(&orphan).unwrap());
+        std::fs::write(orphan.join("cookies"), b"x").unwrap();
+        sweep_in(&root, None);
+        assert!(held.exists());
+        assert!(!orphan.exists());
+        drop(lock);
+        sweep_in(&root, None);
+        assert!(!held.exists());
+        let _ = std::fs::remove_dir_all(&root);
     }
     #[test]
     fn cleanup_rejects_unrelated_paths() {

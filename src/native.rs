@@ -411,6 +411,18 @@ pub fn install(
                     args.IsSuccess(&mut good)?;
                     let mut error = COREWEBVIEW2_WEB_ERROR_STATUS::default();
                     args.WebErrorStatus(&mut error)?;
+                    // WebView2 also reports a server's 4xx/5xx answer as a failure,
+                    // e.g. Cloudflare's "checking your browser" page (403/503) or a
+                    // site's own 404 page. The server did send a page, so show it.
+                    if !good.as_bool() {
+                        let mut http = 0;
+                        if let Ok(args2) = args.cast::<ICoreWebView2NavigationCompletedEventArgs2>() {
+                            let _ = args2.HttpStatusCode(&mut http);
+                        }
+                        if http >= 100 {
+                            good = true.into();
+                        }
+                    }
                     let is_download = download_nav.replace(false);
                     if error != COREWEBVIEW2_WEB_ERROR_STATUS_OPERATION_CANCELED
                         && (!is_download || good.as_bool())

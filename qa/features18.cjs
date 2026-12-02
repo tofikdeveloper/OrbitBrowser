@@ -35,7 +35,7 @@ const server = http.createServer((q, r) => {
     app = spawn(process.env.ORBIT_RUST_EXE || path.join(project, 'target/release/Orbit.exe'), [], { cwd: profile, env: { ...process.env, ORBIT_TEST_DATA: profile, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9595 --remote-debugging-address=127.0.0.1 --autoplay-policy=no-user-gesture-required' }, stdio: 'ignore' });
     await wait(async () => { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9595'); return true; } catch { return false; } }, 'cdp');
     await wait(() => (shell = pages().find(p => p.url().startsWith('https://orbit.shell/index.html'))), 'shell');
-    await wait(async () => (await state()).ready, 'ready'); await act('preferences', { searchSuggest: false }); // local list only; Google rows are covered by features22
+    await wait(async () => (await state()).ready, 'ready'); await act('preferences', { searchSuggest: false, nativeFrame: false }); // local list only; Google rows are covered by features22
 
     // 1. session restore offer
     await wait(async () => (await state()).x18?.session?.count === 2, 'session offer');

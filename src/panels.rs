@@ -26,6 +26,11 @@ impl Engine {
         })
     }
     pub fn close_app(&mut self) {
+        crate::downloads30::close();
+        crate::history30::close();
+        crate::bookmarks30::close();
+        crate::settings30::close();
+        crate::page30::close();
         if self.app_panel.as_ref().is_some_and(|p| p.route == "peek") {
             self.x20.peek = None;
         }
@@ -133,6 +138,18 @@ impl Engine {
         if !self.is_app_route(address) {
             return;
         }
+        if route == "downloads" && self.downloads30() {
+            return;
+        }
+        if route == "history" && self.history30() {
+            return;
+        }
+        if route == "bookmarks" && self.bookmarks30() {
+            return;
+        }
+        if route == "settings" && self.settings30(address) {
+            return;
+        }
         if matches!(route, "profiles" | "profile-menu") {
             self.profiles.refresh();
         }
@@ -142,6 +159,17 @@ impl Engine {
         }
         if route == "import" {
             self.imports.discover();
+        }
+        if self.page30(address, route) {
+            return;
+        }
+        // a web page of Orbit goes over the page area: the native pages give way
+        if !popup_route(route) {
+            crate::downloads30::close();
+            crate::history30::close();
+            crate::bookmarks30::close();
+            crate::settings30::close();
+            crate::page30::close();
         }
         self.panel_opened = Some((route.into(), opened));
         if !matches!(route, "capture-select" | "capture-toast") {

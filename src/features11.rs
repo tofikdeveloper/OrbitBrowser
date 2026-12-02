@@ -18,7 +18,7 @@ impl Engine {
         if !self.store.preferences.bookmark_dialog && existing.is_none() {
             let draft = self.bookmark_editor.clone().unwrap();
             self.save_bookmark(&draft);
-        } else {
+        } else if !self.bookmark_editor30() {
             self.open_app("orbit://bookmark-edit", false);
         }
     }
@@ -60,6 +60,7 @@ impl Engine {
         }
         self.save("bookmarks", &self.store.bookmarks);
         self.bookmark_editor = None;
+        crate::bookmark30::close(false);
         self.close_app();
         self.notice("Zapisano zakładkę");
     }
@@ -195,8 +196,9 @@ impl Engine {
     pub fn action11(&mut self, action: &str, value: &Value) -> bool {
         match action {
             "bookmark-save"=>self.save_bookmark(value),
-            "bookmark-cancel"=>{self.bookmark_editor=None;self.close_app();},
-            "bookmark-delete"=>{if !self.incognito{if let Some(draft)=self.bookmark_editor.take(){self.store.bookmarks.retain(|b|b["url"]!=draft["url"]);self.save("bookmarks",&self.store.bookmarks);}self.close_app();}},
+            "bookmark-cancel"=>{self.bookmark_editor=None;crate::bookmark30::close(false);self.close_app();},
+            "bookmark30-cancel"=>{self.bookmark_editor=None;},
+            "bookmark-delete"=>{crate::bookmark30::close(false);if !self.incognito{if let Some(draft)=self.bookmark_editor.take(){self.store.bookmarks.retain(|b|b["url"]!=draft["url"]);self.save("bookmarks",&self.store.bookmarks);}self.close_app();}},
             "known-open"=>{
                 if self.incognito||!self.store.preferences.ai_enabled{return true;}
                 if self.active_social.as_deref().is_some_and(|s|s=="known"||s.starts_with("known-")){self.hide_social();}

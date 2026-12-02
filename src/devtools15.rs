@@ -3,7 +3,7 @@ use windows::{
     Win32::{
         Foundation::{HWND, LPARAM, POINT, RECT},
         Graphics::Gdi::{
-            ClientToScreen, CombineRgn, CreateRectRgn, DeleteObject, RGN_DIFF, SetWindowRgn,
+            ClientToScreen, CreateRectRgn, DeleteObject, SetWindowRgn,
         },
         UI::{HiDpi::*, WindowsAndMessaging::*},
     },
@@ -30,7 +30,7 @@ pub struct Dock {
     actual_width: Cell<f64>,
     visible_tab: Cell<Option<u64>>,
     last_scan: Instant,
-    clipped: Cell<Option<(i32, i32, i32, i32, i32, i32)>>,
+    pub(crate) clipped: Cell<Option<(i32, i32, i32, i32, i32, i32)>>,
     pub error: Option<String>,
 }
 impl Default for Dock {
@@ -259,26 +259,9 @@ impl Engine {
             )
         });
         if clipping != dock.clipped.get() {
-            unsafe {
-                if let Some((w, h, x, y, r, b)) = clipping {
-                    let full = CreateRectRgn(0, 0, w, h);
-                    let hole = CreateRectRgn(x, y, r, b);
-                    if !full.is_invalid() && !hole.is_invalid() {
-                        CombineRgn(Some(full), Some(full), Some(hole), RGN_DIFF);
-                        if SetWindowRgn(self.chrome.hwnd(), Some(full), true) == 0 {
-                            let _ = DeleteObject(full.into());
-                        }
-                    } else if !full.is_invalid() {
-                        let _ = DeleteObject(full.into());
-                    }
-                    if !hole.is_invalid() {
-                        let _ = DeleteObject(hole.into());
-                    }
-                } else {
-                    SetWindowRgn(self.chrome.hwnd(), None, true);
-                }
-            }
             dock.clipped.set(clipping);
+            // one region for the shell: the inspector's opening and the native frame's
+            self.apply_shell_region30();
         }
         for e in &dock.entries {
             if !valid(e) {

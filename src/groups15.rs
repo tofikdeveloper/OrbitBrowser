@@ -11,6 +11,10 @@ impl Engine {
                 };
                 self.extra.preview_group = Some(id);
                 self.extra.group_hide = None;
+                if self.menus30() && crate::frame30::active() {
+                    self.group_menu30(value);
+                    return true;
+                }
                 self.tab_anchor = (
                     value["x"].as_f64().unwrap_or(60.0),
                     value["y"].as_f64().unwrap_or(44.0),

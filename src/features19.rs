@@ -383,8 +383,9 @@ impl Engine {
 
     pub fn action19(&mut self, action: &str, value: &Value) -> bool {
         match action {
+            "tab-search" if self.menus30() && crate::frame30::active() => self.tab_search30(),
             "tab-search" => {
-                if self.app_panel.as_ref().is_some_and(|p| p.route == "tab-search") {
+                if self.route_is("tab-search") {
                     self.close_app();
                 } else {
                     self.open_app("orbit://tab-search", false);
@@ -425,8 +426,11 @@ impl Engine {
                     }
                 }
             }
+            "devkit-pick" => {
+                crate::pick30::start(self.root30(), self.proxy.clone());
+            }
             "devkit" => {
-                if self.app_panel.as_ref().is_some_and(|p| p.route == "devkit") {
+                if self.route_is("devkit") {
                     self.close_app();
                 } else {
                     self.open_app("orbit://devkit", false);

@@ -76,6 +76,9 @@ Unlike most browsers, Orbit is designed to stay out of your way. There are no ad
 - **Tab usage, Spotify and hardware acceleration**  
   Hover a tab to see its memory and CPU use, keep Spotify in the sidebar, and turn hardware acceleration off when a shared video shows up black. Type repo.orbit to open the verified Orbit repository.
 
+- **Native interface**  
+  The toolbar, tabs, menus, address suggestions, history, bookmarks, downloads, settings, Orbit Known and error pages are drawn natively with Direct2D. The web interface sleeps with a low memory target and wakes only when it is needed.
+
 - **Privacy First**  
   No telemetry. No data sent to advertisers. Your browsing stays yours.
 

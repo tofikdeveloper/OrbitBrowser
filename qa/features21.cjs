@@ -15,6 +15,8 @@ const loaded = url => wait(async () => (await state()).tabs.some(t => t.url === 
 (async () => {
   try {
     await fs.mkdir(profile, { recursive: true });
+    // this suite checks the web Settings page (the native frame has its own in frame30)
+    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ nativeFrame: false }));
     await new Promise(r => server.listen(0, '127.0.0.1', r)); const port = server.address().port, base = `http://127.0.0.1:${port}`;
     app = spawn(path.join(project, 'target/release/Orbit.exe'), [], { cwd: profile, env: { ...process.env, ORBIT_TEST_DATA: profile, ORBIT_TEST_FOCUS: '1', WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9663 --remote-debugging-address=127.0.0.1' }, stdio: 'ignore' });
     await wait(async () => { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9663'); return true; } catch { return false; } }, 'cdp', 45000);

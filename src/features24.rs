@@ -371,7 +371,7 @@ impl Engine {
             let _ = view.evaluate_script("window.out?.()");
             if !self.window.is_visible().unwrap_or(true) {
                 self.window.set_visible(true);
-                self.window.focus_window();
+                if crate::may_focus30() { self.window.focus_window(); }
             }
             let _ = self.chrome.focus();
         } else if self.x24.splash_stage == 2 && t >= 2200 {
@@ -420,6 +420,7 @@ impl Engine {
             "ui-scale23" => {
                 let w = value["w"].as_f64().unwrap_or(0.0);
                 if w >= 100.0 {
+                    crate::shell30::MEASURED.store(true, std::sync::atomic::Ordering::Relaxed);
                     let logical = self.window.inner_size().to_logical::<f64>(self.window.scale_factor()).width;
                     let k = (logical / w).clamp(0.5, 3.0);
                     let k = if (k - 1.0).abs() < 0.015 { 1.0 } else { (k * 1000.0).round() / 1000.0 };

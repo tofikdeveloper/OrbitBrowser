@@ -4,6 +4,11 @@ use std::{
     sync::{Mutex, OnceLock},
 };
 use wry::http::{Request, Response};
+/// Interface translations (Polish source text → other languages).
+pub const LOCALES16: &[u8] = include_bytes!("../ui/locales16.js");
+/// Orbit's pages; also the source of the icon symbols used by native menus.
+pub const INTERNAL_HTML: &[u8] = include_bytes!("../ui/internal.html");
+
 fn images() -> &'static Mutex<HashMap<String, Vec<u8>>> {
     static IMAGES: OnceLock<Mutex<HashMap<String, Vec<u8>>>> = OnceLock::new();
     IMAGES.get_or_init(|| Mutex::new(HashMap::new()))
@@ -148,7 +153,7 @@ pub fn response(_id: &str, request: Request<Vec<u8>>) -> Response<Cow<'static, [
             200,
         ),
         ("shell" | "assets", "locales16.js") => {
-            (include_bytes!("../ui/locales16.js"), "text/javascript", 200)
+            (LOCALES16, "text/javascript", 200)
         }
         ("shell" | "assets", "i18n16.js") => {
             (include_bytes!("../ui/i18n16.js"), "text/javascript", 200)
@@ -290,10 +295,10 @@ pub fn response(_id: &str, request: Request<Vec<u8>>) -> Response<Cow<'static, [
             200,
         ),
         ("shell", p) if p.starts_with("panels/") && !p.contains('.') => {
-            (include_bytes!("../ui/internal.html"), "text/html", 200)
+            (INTERNAL_HTML, "text/html", 200)
         }
         ("pages", p) if !p.contains('.') => {
-            (include_bytes!("../ui/internal.html"), "text/html", 200)
+            (INTERNAL_HTML, "text/html", 200)
         }
         ("shell" | "assets", "styles.css") => (include_bytes!("../ui/styles.css"), "text/css", 200),
         ("shell" | "assets", "refined.css") => {

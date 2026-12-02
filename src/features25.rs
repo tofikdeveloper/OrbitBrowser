@@ -96,7 +96,10 @@ addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!(t instance
 addEventListener('click',e=>{const b=e.target.closest?.('button,input[type=submit],input[type=button],[role=button]');if(!b)return;const pw=fields(b.form||b.closest('form'))[0]||fields(document)[0];if(pw&&pw.value){remember(pw);setTimeout(flush,0);}},true);
 addEventListener('pagehide',flush);
 const set=(el,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
-Object.defineProperty(window,'__orbitPwFill25',{value:(origin,user,pass)=>{if(location.origin!==origin)return false;const pw=fields()[0];if(!pw||pw.value)return false;const u=userFor(pw);if(u&&user&&!u.value)set(u,user);set(pw,pass);pw.style.transition='box-shadow .4s';pw.style.boxShadow='0 0 0 2px #4778cf55';setTimeout(()=>pw.style.boxShadow='',1600);return true;}});
+let touched=false,held=null;const doFill=(user,pass)=>{const pw=fields()[0];if(!pw||pw.value)return false;const u=userFor(pw);if(u&&user&&!u.value)set(u,user);set(pw,pass);pw.style.transition='box-shadow .4s';pw.style.boxShadow='0 0 0 2px #4778cf55';setTimeout(()=>pw.style.boxShadow='',1600);return true;};
+const touch=e=>{if(!e.isTrusted||touched)return;touched=true;if(held){const h=held;held=null;doFill(h[0],h[1]);}};for(const k of ['pointerdown','keydown'])addEventListener(k,touch,true);
+/* like Chrome: the saved password reaches the page only after the user has clicked or typed on it */
+Object.defineProperty(window,'__orbitPwFill25',{value:(origin,user,pass)=>{if(location.origin!==origin)return false;if(!touched){held=[user,pass];return true;}return doFill(user,pass);}});
 let asked='',queued=false;const ask=()=>{queued=false;if(asked===location.href||!fields().length)return;asked=location.href;send('pw25-ready',{});};
 const soon=()=>{if(!queued){queued=true;setTimeout(ask,350);}};
 new MutationObserver(soon).observe(document,{subtree:true,childList:true});addEventListener('DOMContentLoaded',soon);addEventListener('load',soon);})();"#;
@@ -697,7 +700,7 @@ impl Engine {
         if self.x25.shown == Some(id) && self.route_is("prompt25") {
             return;
         }
-        if self.app_panel.as_ref().is_some_and(|p| p.ready && !popup_route(&p.route) && p.route != "prompt25") {
+        if self.app_panel.as_ref().is_some_and(|p| p.ready && !popup_route(&p.route) && p.route != "prompt25") || crate::page30::full_page_open() {
             return; // a full Orbit page is open: ask when it closes
         }
         self.x25.shown = Some(id);

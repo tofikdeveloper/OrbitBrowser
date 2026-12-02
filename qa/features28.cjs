@@ -56,7 +56,7 @@ async function quit() { try { await browser?.close(); } catch {} app?.kill(); aw
       extra.push({ host, port: s.address().port, s });
     }
     await fs.mkdir(profile, { recursive: true });
-    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ uiLanguage: 'pl', setupComplete: true, showBookmarks: false, theme: 'dark', searchSuggest: false, animations: true }));
+    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ nativeFrame: false, uiLanguage: 'pl', setupComplete: true, showBookmarks: false, theme: 'dark', searchSuggest: false, animations: true }));
     await launch(9676);
 
     /* ---------- quick answers ---------- */

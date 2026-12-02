@@ -2,7 +2,9 @@
 mod assets;
 mod capture13;
 mod capture14;
+mod devrail30;
 mod devtools15;
+mod drawer30;
 mod experience16;
 mod extensions;
 mod favicons;
@@ -23,6 +25,26 @@ mod features27;
 mod answers28;
 mod features28;
 mod features29;
+mod frame30;
+mod menu30;
+mod suggest30;
+mod panel30;
+mod search30;
+mod bookmark30;
+mod downloads30;
+mod history30;
+mod bookmarks30;
+mod settings30;
+mod newtab30;
+mod backdrop30;
+mod bar30;
+mod page30;
+mod rail30;
+mod notice30;
+mod pick30;
+mod shell30;
+mod shelf30;
+mod pages30;
 mod gestures13;
 mod groups15;
 mod imports;
@@ -379,6 +401,7 @@ impl Engine {
         engine.init20();
         engine.init21();
         engine.started29();
+        engine.frame_sync30();
         engine.open_app(
             if incognito {
                 "orbit://menu"
@@ -553,6 +576,7 @@ impl Engine {
             bookmarks.truncate(30);
         }
         state["bar22"] = self.bar22();
+        state["omni30"] = json!(self.omni_open22());
         if let Some(items) = state["extensions"]["items"].as_array_mut() {
             items.retain(|e| {
                 e["id"].as_str().is_some_and(|id| {
@@ -566,28 +590,33 @@ impl Engine {
         }
         state
     }
-    fn panel_state(&self, route: &str) -> Value {
-        let mut state = self.state_for(route);
-        if route == "bookmark-edit" {
-            let mut folders = vec![
-                "Pasek zakładek".to_string(),
-                "Pozostałe zakładki".to_string(),
-            ];
-            for row in &self.store.bookmarks {
-                if let Some(folder) = row["folder"]
-                    .as_str()
-                    .filter(|s| !s.is_empty() && s.len() <= 320)
-                {
-                    if !folders.iter().any(|f| f == folder) {
-                        folders.push(folder.into());
-                        if folders.len() >= 100 {
-                            break;
-                        }
+    /// The folders the bookmark editor suggests: the two built-in ones, then
+    /// every folder in use (at most 100).
+    pub(crate) fn bookmark_folders(&self) -> Vec<String> {
+        let mut folders = vec![
+            "Pasek zakładek".to_string(),
+            "Pozostałe zakładki".to_string(),
+        ];
+        for row in &self.store.bookmarks {
+            if let Some(folder) = row["folder"]
+                .as_str()
+                .filter(|s| !s.is_empty() && s.len() <= 320)
+            {
+                if !folders.iter().any(|f| f == folder) {
+                    folders.push(folder.into());
+                    if folders.len() >= 100 {
+                        break;
                     }
                 }
             }
-            folders.truncate(100);
-            state["bookmarkFolders"] = json!(folders);
+        }
+        folders.truncate(100);
+        folders
+    }
+    fn panel_state(&self, route: &str) -> Value {
+        let mut state = self.state_for(route);
+        if route == "bookmark-edit" {
+            state["bookmarkFolders"] = json!(self.bookmark_folders());
         }
         if route != "history" {
             state["history"] = json!([]);
@@ -610,6 +639,27 @@ impl Engine {
     }
     fn broadcast(&self) {
         let state = self.shell_state();
+        self.frame_state30(&state);
+        menu30::sync(&state);
+        search30::sync(&state);
+        downloads30::sync(&state);
+        if history30::is_open() {
+            // the shell state leaves the history out
+            history30::sync(&self.state_for("history"));
+        }
+        if bookmarks30::is_open() {
+            // the shell state carries only the bookmarks bar
+            bookmarks30::sync(&self.state_for("bookmarks"));
+        }
+        if settings30::is_open() {
+            settings30::sync(&state, frame30::accent_of(&self.store.preferences.accent));
+        }
+        if newtab30::is_shown() {
+            newtab30::sync(&state, frame30::accent_of(&self.store.preferences.accent));
+        }
+        self.layout_newtab30();
+        self.sync_page30();
+        self.cards_sync30();
         let script = format!("window.__orbitEvent?.('state',{state});");
         Self::eval_safe(&self.chrome, &script);
         if let Some(view) = self
@@ -660,7 +710,16 @@ impl Engine {
     }
     fn notice(&self, text: &str) {
         let script = format!("window.__orbitEvent?.('notice',{});", json!(text));
-        Self::eval_safe(&self.chrome, &script);
+        if self.menus30() && crate::frame30::active() {
+            // Orbit 0.29: the notice is a native window, not the shell's #toast
+            let scale = (self.window.scale_factor() * self.css23()) as f32;
+            crate::notice30::show(self.root30(), text, scale, self.dark() || self.incognito, crate::frame30::accent_of(&self.store.preferences.accent));
+            if let Some(dir) = std::env::var_os("ORBIT_TEST_DATA") {
+                let _ = std::fs::write(std::path::PathBuf::from(dir).join("notice30.json"), json!({"text": text, "hwnd": crate::notice30::hwnd()}).to_string());
+            }
+        } else {
+            Self::eval_safe(&self.chrome, &script);
+        }
         if let Some(view) = self.active_tab().and_then(|t| t.view.as_ref()) {
             Self::eval_safe(view, &script);
         }
@@ -709,6 +768,124 @@ impl Engine {
             4.0
         }
     }
+    /// Where Orbit's panel for `route` goes (logical pixels in the window).
+    pub(crate) fn app_rect(&self, route: &str, drawer: bool, foreign: bool, foreign_ready: bool) -> (f64, f64, f64, f64) {
+        let edge = self.download_edge();
+        let shelf = self.shelf_height();
+        let logical = self.window.inner_size().to_logical::<f64>(self.window.scale_factor());
+        let popup = popup_route(route);
+        let appearance = route == "appearance";
+        let tab_popup = matches!(
+            route,
+            "tab-preview" | "tab-context" | "group-list"
+        );
+        let welcome = route == "welcome";
+        let width = if welcome {
+            logical.width - 8.0
+        } else if route == "capture-toast" {
+            228.0
+        } else if tab_popup {
+            288.0
+        } else if appearance {
+            380.0
+        } else if foreign {
+            400.0
+        } else if popup {
+            360.0
+        } else if drawer {
+            self.app_width()
+        } else {
+            logical.width - self.rail() - edge
+        };
+        let x = if welcome {
+            4.0
+        } else if route == "capture-toast" {
+            (logical.width - self.inspector_width15() - 244.0).max(self.rail())
+        } else if tab_popup {
+            self.tab_anchor
+                .0
+                .clamp(4.0, (logical.width - width - 4.0).max(4.0))
+        } else if popup {
+            (logical.width
+                - self.inspector_width15()
+                - width
+                - if appearance { edge } else { 14.0 })
+            .max(self.rail())
+        } else {
+            self.rail()
+        };
+        let y = if welcome {
+            44.0
+        } else if route == "capture-toast" {
+            (logical.height - shelf - 190.0).max(self.height())
+        } else if tab_popup {
+            self.tab_anchor
+                .1
+                .min((logical.height - 440.0).max(44.0))
+                .max(40.0)
+        } else {
+            self.height()
+                + if popup {
+                    if appearance { 0.0 } else { 8.0 }
+                } else {
+                    44.0
+                }
+        };
+        let preferred = if welcome {
+            (logical.height - 48.0).max(1.0)
+        } else if route == "capture-toast" {
+            174.0
+        } else if route == "tab-preview" {
+            262.0
+        } else if route == "group-list" {
+            (110.0
+                + self
+                    .tabs
+                    .iter()
+                    .filter(|t| t.group == self.extra.preview_group)
+                    .count() as f64
+                    * 42.0)
+                .clamp(160.0, 450.0)
+        } else if route == "tab-context" {
+            445.0
+        } else if route == "bookmark-edit" {
+            370.0
+        } else if route == "profile-menu" {
+            (180.0 + self.profiles.rows.len() as f64 * 64.0).clamp(300.0, 560.0)
+        } else if route == "menu" {
+            590.0
+        } else if route == "extension-menu" {
+            let count = self.extensions.rows.as_array().map(Vec::len).unwrap_or(0);
+            if count == 0 {
+                390.0
+            } else {
+                (145.0 + count as f64 * 70.0).min(560.0)
+            }
+        } else {
+            560.0
+        };
+        let height = if foreign {
+            if foreign_ready {
+                40.0
+            } else {
+                (logical.height - y - shelf - 12.0).clamp(180.0, 600.0)
+            }
+        } else if appearance {
+            (logical.height - y - shelf - edge).max(1.0)
+        } else if popup {
+            (logical.height - y - shelf - 12.0).min(preferred).max(1.0)
+        } else {
+            (logical.height - y - shelf - edge).max(1.0)
+        };
+        if route == "capture-select" {
+            let r = self.extra.capture.rect;
+            (r[0], r[1], r[2], r[3])
+        } else if let Some(bounds) = self.layout29(route, logical.width, logical.height).or_else(|| self.layout28(route, logical.width, logical.height)).or_else(|| self.layout25(route, logical.width, logical.height)).or_else(|| self.layout23(route, logical.width, logical.height)).or_else(|| self.layout22(route, logical.width, logical.height)).or_else(|| self.layout20(route, logical.width, logical.height)).or_else(|| self.layout19(route, logical.width, logical.height)).or_else(|| self.layout18(route, logical.width, logical.height)) {
+            bounds
+        } else {
+            (x, y, width, height)
+        }
+    }
     fn layout(&self) {
         let edge = self.download_edge();
         let shelf = self.shelf_height();
@@ -720,121 +897,16 @@ impl Engine {
             size: wry::dpi::LogicalSize::new(logical.width, logical.height).into(),
         });
         self.layout_pages();
+        self.layout_frame30();
+        self.layout_downloads30();
+        self.layout_history30();
+        self.layout_bookmarks30();
+        self.layout_settings30();
+        self.layout_newtab30();
+        self.layout_page30();
         self.layout_inspector15();
         if let Some(panel) = &self.app_panel {
-            let popup = popup_route(&panel.route);
-            let foreign = panel.foreign.is_some();
-            let appearance = panel.route == "appearance";
-            let tab_popup = matches!(
-                panel.route.as_str(),
-                "tab-preview" | "tab-context" | "group-list"
-            );
-            let welcome = panel.route == "welcome";
-            let width = if welcome {
-                logical.width - 8.0
-            } else if panel.route == "capture-toast" {
-                228.0
-            } else if tab_popup {
-                288.0
-            } else if appearance {
-                380.0
-            } else if foreign {
-                400.0
-            } else if popup {
-                360.0
-            } else if panel.drawer {
-                self.app_width()
-            } else {
-                logical.width - self.rail() - edge
-            };
-            let x = if welcome {
-                4.0
-            } else if panel.route == "capture-toast" {
-                (logical.width - self.inspector_width15() - 244.0).max(self.rail())
-            } else if tab_popup {
-                self.tab_anchor
-                    .0
-                    .clamp(4.0, (logical.width - width - 4.0).max(4.0))
-            } else if popup {
-                (logical.width
-                    - self.inspector_width15()
-                    - width
-                    - if appearance { edge } else { 14.0 })
-                .max(self.rail())
-            } else {
-                self.rail()
-            };
-            let y = if welcome {
-                44.0
-            } else if panel.route == "capture-toast" {
-                (logical.height - shelf - 190.0).max(self.height())
-            } else if tab_popup {
-                self.tab_anchor
-                    .1
-                    .min((logical.height - 440.0).max(44.0))
-                    .max(40.0)
-            } else {
-                self.height()
-                    + if popup {
-                        if appearance { 0.0 } else { 8.0 }
-                    } else {
-                        44.0
-                    }
-            };
-            let preferred = if welcome {
-                (logical.height - 48.0).max(1.0)
-            } else if panel.route == "capture-toast" {
-                174.0
-            } else if panel.route == "tab-preview" {
-                262.0
-            } else if panel.route == "group-list" {
-                (110.0
-                    + self
-                        .tabs
-                        .iter()
-                        .filter(|t| t.group == self.extra.preview_group)
-                        .count() as f64
-                        * 42.0)
-                    .clamp(160.0, 450.0)
-            } else if panel.route == "tab-context" {
-                445.0
-            } else if panel.route == "bookmark-edit" {
-                370.0
-            } else if panel.route == "profile-menu" {
-                (180.0 + self.profiles.rows.len() as f64 * 64.0).clamp(300.0, 560.0)
-            } else if panel.route == "menu" {
-                590.0
-            } else if panel.route == "extension-menu" {
-                let count = self.extensions.rows.as_array().map(Vec::len).unwrap_or(0);
-                if count == 0 {
-                    390.0
-                } else {
-                    (145.0 + count as f64 * 70.0).min(560.0)
-                }
-            } else {
-                560.0
-            };
-            let height = if foreign {
-                if panel.foreign_ready {
-                    40.0
-                } else {
-                    (logical.height - y - shelf - 12.0).clamp(180.0, 600.0)
-                }
-            } else if appearance {
-                (logical.height - y - shelf - edge).max(1.0)
-            } else if popup {
-                (logical.height - y - shelf - 12.0).min(preferred).max(1.0)
-            } else {
-                (logical.height - y - shelf - edge).max(1.0)
-            };
-            let (x, y, width, height) = if panel.route == "capture-select" {
-                let r = self.extra.capture.rect;
-                (r[0], r[1], r[2], r[3])
-            } else if let Some(bounds) = self.layout29(&panel.route, logical.width, logical.height).or_else(|| self.layout28(&panel.route, logical.width, logical.height)).or_else(|| self.layout25(&panel.route, logical.width, logical.height)).or_else(|| self.layout23(&panel.route, logical.width, logical.height)).or_else(|| self.layout22(&panel.route, logical.width, logical.height)).or_else(|| self.layout20(&panel.route, logical.width, logical.height)).or_else(|| self.layout19(&panel.route, logical.width, logical.height)).or_else(|| self.layout18(&panel.route, logical.width, logical.height)) {
-                bounds
-            } else {
-                (x, y, width, height)
-            };
+            let (x, y, width, height) = self.app_rect(&panel.route, panel.drawer, panel.foreign.is_some(), panel.foreign_ready);
             capture14::background(&panel.view, popup_route(&panel.route), self.dark());
             let _ = panel.view.set_bounds(Rect {
                 position: wry::dpi::LogicalPosition::new(x, y).into(),
@@ -890,6 +962,7 @@ impl Engine {
         if self.immersive23() {
             self.layout_immersive23();
         }
+        self.shell_now30();
     }
     fn build_view(&mut self, id: u64) -> wry::Result<WebView> {
         self.build_view_inner(id).inspect(|view| {
@@ -1176,6 +1249,10 @@ impl Engine {
         self.broadcast();
     }
     fn focus_address(&self) {
+        if frame30::active() {
+            frame30::focus_address();
+            return;
+        }
         let _ = self.chrome.focus();
         Self::eval_safe(&self.chrome, "window.__orbitEvent?.('focus');");
     }
@@ -1501,6 +1578,11 @@ impl Engine {
         }
         match action {
             "state" | "ui-state" => {}
+            "menu" if self.menus30() => self.main_menu30(&value),
+            "tab-context" if self.menus30() => self.tab_menu30(&value),
+            "tab-preview" if self.native_omni30() => self.tab_preview30(&value),
+            "tab-preview-hide" if self.native_omni30() => self.tab_preview_hide30(),
+            "protection" if self.menus30() => self.protection30(&value),
             "new-private" => self.open_private(value.as_str()),
             "tab-preview" | "tab-context" => self.show_tab_popup(action, &value),
             "tab-preview-hide" => {
@@ -1534,6 +1616,11 @@ impl Engine {
                 }
             }
             "resize-start" => self.resize_begin(&value),
+            "resize-native" => {
+                if let Some(d) = value.as_str().and_then(tabs::resize_direction) {
+                    let _ = self.window.drag_resize_window(d);
+                }
+            }
             "resize-move" => self.resize_move(&value),
             "resize-end" => {
                 self.resize_move(&value);
@@ -1859,6 +1946,7 @@ impl Engine {
                     }
                 }
                 self.apply_preferences();
+                self.frame_sync30();
             }
             "history-clear" => {
                 self.store.history.clear();
@@ -1937,6 +2025,7 @@ impl Engine {
                     }
                 }
             }
+            "extensions-menu" if self.menus30() && !self.incognito => self.extensions_menu30(&value),
             "menu" | "extensions-menu" => {
                 let route = if action == "menu" {
                     "menu"
@@ -2550,6 +2639,7 @@ impl Engine {
         self.devtools_tick15();
         self.group_tick15();
         self.memory_tick15();
+        self.shell_tick30();
         self.tick14();
         self.tick13();
         if self.last_site_work.elapsed() >= Duration::from_secs(1) {
@@ -2612,17 +2702,23 @@ impl ApplicationHandler<Event> for Orbit {
         if self.engine.is_some() {
             return;
         }
-        let window = event_loop
-            .create_window(private::attributes(
-                Window::default_attributes()
-                    .with_title("Orbit Browser")
-                    .with_inner_size(LogicalSize::new(1320.0, 870.0))
-                    .with_min_inner_size(LogicalSize::new(800.0, 560.0))
-                    .with_resizable(true)
-                    .with_visible(!features23::splash_wanted(self.store.as_ref().unwrap()))
-                    .with_decorations(false),
-            ))
-            .expect("Nie można otworzyć okna");
+        let mut attributes = Window::default_attributes()
+            .with_title("Orbit Browser")
+            .with_inner_size(LogicalSize::new(1320.0, 870.0))
+            .with_min_inner_size(LogicalSize::new(800.0, 560.0))
+            .with_resizable(true)
+            .with_visible(!features23::splash_wanted(self.store.as_ref().unwrap()))
+            .with_decorations(false);
+        // tests only: "x,y" puts the window there (another screen) without taking the focus
+        if std::env::var_os("ORBIT_TEST_DATA").is_some() {
+            if let Some((x, y)) = std::env::var("ORBIT_TEST_WINDOW_AT").ok().and_then(|v| {
+                let (x, y) = v.split_once(',')?;
+                Some((x.trim().parse::<i32>().ok()?, y.trim().parse::<i32>().ok()?))
+            }) {
+                attributes = attributes.with_position(winit::dpi::PhysicalPosition::new(x, y)).with_active(false);
+            }
+        }
+        let window = event_loop.create_window(private::attributes(attributes)).expect("Nie można otworzyć okna");
         match Engine::new(window, self.store.take().unwrap(), self.proxy.clone()) {
             Ok(mut engine) => {
                 engine.start_splash23(event_loop);
@@ -2667,6 +2763,14 @@ impl ApplicationHandler<Event> for Orbit {
                     engine.broadcast();
                 }
                 WindowEvent::ThemeChanged(_) => engine.apply_preferences(),
+                WindowEvent::Moved(_) => {
+                    engine.layout_downloads30();
+                    engine.layout_history30();
+                    engine.layout_bookmarks30();
+                    engine.layout_settings30();
+                    engine.layout_newtab30();
+                    engine.layout_page30();
+                }
                 _ => {}
             }
         }
@@ -2691,6 +2795,18 @@ impl ApplicationHandler<Event> for Orbit {
         ));
     }
 }
+/// Tests placed on another screen (ORBIT_TEST_WINDOW_AT) never pull Orbit in
+/// front of what the user is doing; normal runs always may.
+pub(crate) fn may_focus30() -> bool {
+    static QUIET: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    !*QUIET.get_or_init(|| std::env::var_os("ORBIT_TEST_DATA").is_some() && std::env::var_os("ORBIT_TEST_WINDOW_AT").is_some())
+}
+
+/// SetForegroundWindow, unless a quiet test run forbids taking the focus.
+pub(crate) unsafe fn foreground30(hwnd: windows::Win32::Foundation::HWND) -> windows::core::BOOL {
+    if may_focus30() { unsafe { windows::Win32::UI::WindowsAndMessaging::SetForegroundWindow(hwnd) } } else { windows::core::BOOL(0) }
+}
+
 fn main() {
     features29::wait_for_restart();
     // one taskbar button and name ("Orbit Browser"), matching the installer's shortcuts
@@ -2704,6 +2820,11 @@ fn main() {
     } else {
         None
     };
+    let _private_lock = private_dir.as_deref().and_then(private::hold);
+    {
+        let current = private_dir.clone();
+        std::thread::spawn(move || private::sweep(current.as_deref()));
+    }
     let base = profiles::base();
     let selected = profiles::selected();
     let dir = if let Some(dir) = private_dir.clone() {
@@ -2758,6 +2879,7 @@ fn main() {
     };
     let _ = event_loop.run_app(&mut app);
     drop(app);
+    drop(_private_lock);
     if let Some(dir) = private_dir {
         let _ = private::cleanup(&dir);
     }

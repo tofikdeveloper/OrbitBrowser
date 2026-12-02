@@ -30,6 +30,8 @@ const server = http.createServer((q, r) => {
     if (u.pathname === '/links') return send('text/html; charset=utf-8', html('Linki', '<h1>Linki</h1><p><a id="l1" href="/card" style="font-size:22px">Zobacz artykuł o kometach</a></p><p style="margin-top:400px">koniec</p>'));
     if (u.pathname === '/card') return send('text/html; charset=utf-8', html('Fallback', '<p>Treść</p>', '<meta property="og:title" content="Komety wracają"><meta property="og:description" content="Krótki opis artykułu o kometach."><meta property="og:image" content="/img.png"><meta property="og:site_name" content="Gazeta Orbit">'));
     if (u.pathname === '/img.png') return send('image/png', PNG);
+    if (u.pathname === '/challenge') return send('text/html; charset=utf-8', html('Just a moment...', '<h1 id="cf">Checking your browser</h1>'), 403);
+    if (u.pathname === '/gone') return send('text/html; charset=utf-8', html('Brak', '<h1 id="nf">Własna strona 404</h1>'), 404);
     if (u.pathname === '/article') return send('text/html; charset=utf-8', html('Długi artykuł', '<article><h1>Długa podróż</h1>' + Array.from({ length: 30 }, (_, i) => para(i)).join('') + '</article>'));
     if (u.pathname === '/signup') return send('text/html; charset=utf-8', html('Załóż konto', '<h1>Załóż konto</h1><form><label>E-mail <input id="email" type="email" name="email"></label><label>Hasło <input type="password" autocomplete="new-password"></label><button>Zarejestruj się</button></form>'));
     if (u.pathname === '/plain') return send('text/html; charset=utf-8', html('Zwykła strona', '<h1>Zwykła strona</h1><p>Bezpieczna strona testowa.</p>'));
@@ -74,14 +76,14 @@ const drm = pg => pg.evaluate(async () => { const cfg = [{ initDataTypes: ['cenc
     const d = new Date(), key2 = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
     const today = key2(d), yesterday = key2(new Date(d.getTime() - 86400000)), utc = new Date().toISOString().slice(0, 10);
     await fs.writeFile(path.join(profile, 'site-time.json'), JSON.stringify({ [today]: { 'youtube.com': 5400, 'github.com': 1800 }, [yesterday]: { 'youtube.com': 1200, 'wikipedia.org': 900 } }));
-    await fs.writeFile(path.join(profile, 'protection-stats.json'), JSON.stringify({ days: { [today]: [120, 300], [utc]: [120, 300] }, domains: {} }));
+    await fs.writeFile(path.join(profile, 'protection-stats.json'), JSON.stringify({ days: { [utc]: [120, 300] }, domains: {} }));
     const now = Date.now();
     await fs.writeFile(path.join(profile, 'history.json'), JSON.stringify([
       { id: 'h1', url: 'https://github.com/a', title: 'A', visitedAt: now - 3600e3 },
       { id: 'h2', url: 'https://nowa-strona.example/', title: 'B', visitedAt: now - 7200e3 },
       { id: 'h3', url: 'https://github.com/old', title: 'C', visitedAt: now - 40 * 86400e3 },
     ]));
-    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ uiLanguage: 'pl', setupComplete: true, showBookmarks: false, theme: 'dark', searchSuggest: false, animations: false,
+    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ nativeFrame: false, uiLanguage: 'pl', setupComplete: true, showBookmarks: false, theme: 'dark', searchSuggest: false, animations: false,
       socialShortcuts: [{ id: 'discord', name: 'Discord', url: 'https://discord.com/app', icon: 'discord' }, { id: 'whatsapp', name: 'WhatsApp', url: 'https://web.whatsapp.com/', icon: 'whatsapp' }] }));
     await launch(9691);
 
@@ -105,6 +107,18 @@ const drm = pg => pg.evaluate(async () => { const cfg = [{ initDataTypes: ['cenc
     assert.ok(['refused', 'unreachable'].includes(s.x29.error.kind), JSON.stringify(s.x29.error));
     await wait(() => shell.evaluate(() => /Nie można połączyć się ze stroną/.test(document.querySelector('#error-title29').textContent) && !document.querySelector('#retry').hidden), 'refused page');
     ok('pages that cannot load explain why: not found, refused, with tips and the error code');
+
+    // A server that answers with 403/404/503 sent a page (e.g. Cloudflare's check): show it.
+    for (const [route, id] of [['challenge', 'cf'], ['gone', 'nf']]) {
+      await go(`${base}/${route}`, t => t.url === `${base}/${route}` && !t.loading);
+      await delay(600);
+      const t = await active();
+      assert.ok(!t.error, `${route}: ${JSON.stringify(t.error)}`);
+      assert.ok(await shell.evaluate(() => document.querySelector('#error-page').hidden), `${route}: no Orbit error page`);
+      const pg = await wait(() => tabPage(u => u.endsWith('/' + route)), route + ' tab');
+      assert.ok(await pg.evaluate(i => !!document.getElementById(i), id));
+    }
+    ok("a server's own 403/404 page (e.g. Cloudflare's browser check) is shown, not Orbit's error page");
 
     if (tlsPort !== 9) {
       await go(`https://badcert29.example/`, t => !!t.error && t.url.includes('badcert29'));

@@ -495,6 +495,12 @@ impl Engine {
     }
 
     fn show_toast28(&mut self) {
+        if self.menus30() && crate::frame30::active() {
+            self.x28.toast_until = Some(Instant::now() + Duration::from_secs(TOAST_SECONDS));
+            let toast = self.x28.toast.clone();
+            self.toast30(&toast);
+            return;
+        }
         if !self.ensure_toast28() {
             return;
         }
@@ -509,6 +515,9 @@ impl Engine {
     fn hide_toast28(&mut self) {
         self.x28.toast_until = None;
         self.x28.toast = Value::Null;
+        if crate::panel30::open_kind() == Some(crate::panel30::TOAST) {
+            crate::panel30::close();
+        }
         if let Some(view) = &self.x28.toast_view {
             let _ = view.set_visible(false);
         }

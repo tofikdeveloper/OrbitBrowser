@@ -874,7 +874,7 @@ impl Engine {
         self.x29.usage = pairs.iter().filter_map(|(t, p)| Some((*t, usage.get(p)?.clone()))).collect();
     }
 
-    fn usage29(&self, id: u64) -> Value {
+    pub(crate) fn usage29(&self, id: u64) -> Value {
         match self.tabs.iter().find(|t| t.id == id) {
             Some(t) if t.view.is_none() => json!({"asleep": true}),
             Some(t) if t.frozen => {

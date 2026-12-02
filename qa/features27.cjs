@@ -32,7 +32,7 @@ async function quit() { try { await browser?.close(); } catch {} app?.kill(); aw
   try {
     await new Promise(r => weather.listen(0, '127.0.0.1', r));
     await fs.mkdir(profile, { recursive: true });
-    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ uiLanguage: 'pl', setupComplete: true, showBookmarks: false, theme: 'dark' }));
+    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ nativeFrame: false, uiLanguage: 'pl', setupComplete: true, showBookmarks: false, theme: 'dark' }));
     await launch(9674);
 
     /* ---------- settings: room around text, no Orbit themes ---------- */

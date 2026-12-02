@@ -31,7 +31,7 @@ const tabPage = url => wait(() => pages().find(p => p.url() === url), 'page ' + 
     await wait(async () => { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9665'); return true; } catch { return false; } }, 'cdp', 45000);
     shell = await wait(() => pages().find(p => p.url().startsWith('https://orbit.shell/index.html')), 'shell');
     await wait(async () => (await state()).ready, 'ready');
-    await act('preferences', { uiLanguage: 'pl', searchSuggest: false });
+    await act('preferences', { uiLanguage: 'pl', searchSuggest: false, nativeFrame: false }); // this suite checks the web popups
     assert.match((await state()).versions.orbit, /^0\.(2[3-9])\.\d+$/);
 
     // element full screen (like a YouTube video) fills the whole screen

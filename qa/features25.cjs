@@ -37,7 +37,7 @@ async function promptPanel(kind) {
 (async () => {
   try {
     await fs.mkdir(profile, { recursive: true });
-    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ uiLanguage: 'pl', setupComplete: true, showBookmarks: false, animations: true }));
+    await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ uiLanguage: 'pl', setupComplete: true, showBookmarks: false, animations: true, nativeFrame: false }));
     await new Promise(r => server.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${server.address().port}`;
     app = spawn(path.join(project, 'target/release/Orbit.exe'), [], { cwd: profile, env: { ...process.env, ORBIT_TEST_DATA: profile, ORBIT_TEST_FOCUS: '1', WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9670 --remote-debugging-address=127.0.0.1' }, stdio: 'ignore' });
     await wait(async () => { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9670'); return true; } catch { return false; } }, 'cdp', 45000);
@@ -169,6 +169,9 @@ async function promptPanel(kind) {
     ok('Orbit proponuje zapisanie hasła po zalogowaniu i szyfruje je na dysku');
     await act('navigate', base + '/login?again'); await loaded(base + '/login?again');
     web = await webPage(base + '/login?again');
+    await delay(1500);
+    assert.equal(await web.locator('#p').inputValue(), '', 'the password waits for a click or a key press');
+    await web.locator('#u').click();
     await wait(async () => (await web.locator('#p').inputValue()) === SECRET && (await web.locator('#u').inputValue()) === 'ola', 'autofill');
     await web.locator('#b').click(); await loaded(base + '/done'); await delay(1200);
     assert.ok(!(await state()).x25.prompts.length, 'no second question for the same password');

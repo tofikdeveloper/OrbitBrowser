@@ -22,6 +22,7 @@ const server = http.createServer((q, r) => { r.setHeader('Content-Type', 'text/h
     await wait(async () => { try { browser = await chromium.connectOverCDP('http://127.0.0.1:9594'); return true; } catch { return false; } }, 'cdp');
     await wait(() => (shell = pages().find(p => p.url().startsWith('https://orbit.shell/index.html'))), 'shell');
     await wait(async () => (await state()).ready, 'ready');
+    await act('preferences', { nativeFrame: false }); // this suite checks the web menus, which stay when the native frame is off
     await shell.screenshot({ path: path.join(shots, 'newtab.png') });
 
     const visible = await shell.evaluate(() => ['#bookmarks-hint', '.search-caption', '.address-shortcut', '.bookmarks-bar .version'].map(s => { const e = document.querySelector(s); return e && getComputedStyle(e).display !== 'none' && e.textContent.trim(); }).filter(Boolean));

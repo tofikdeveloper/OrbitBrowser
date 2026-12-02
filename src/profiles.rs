@@ -13,7 +13,7 @@ use windows::{
         Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GetLastError, HANDLE, HWND},
         System::Threading::CreateMutexW,
         UI::WindowsAndMessaging::{
-            EnumWindows, GA_ROOT, GetAncestor, GetPropW, SW_RESTORE, SetForegroundWindow, SetPropW,
+            EnumWindows, GA_ROOT, GetAncestor, GetPropW, SW_RESTORE, SetPropW,
             ShowWindow,
         },
     },
@@ -298,7 +298,7 @@ unsafe extern "system" fn focus_profile(
         let key = &*(key.0 as *const HSTRING);
         if !GetPropW(hwnd, key).0.is_null() {
             let _ = ShowWindow(hwnd, SW_RESTORE);
-            let _ = SetForegroundWindow(hwnd);
+            let _ = crate::foreground30(hwnd);
             BOOL(0)
         } else {
             BOOL(1)
